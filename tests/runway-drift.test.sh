@@ -139,6 +139,48 @@ printf 'doctrine line 1\n' > "$P/.claude/rules/harness.md"; run_hook
 check "split-state rules: differing harness.md reported, not the legacy line" only_names .claude/rules/harness.md
 check "legacy line absent" [ "$out" != "$LEGACY_MSG" ]
 
+echo "== 5i: fresh repo (no harness, not legacy) + project pin true -> one setup line =="
+SETUP_MSG="no harness placed in this repo — run /super-bootstrap:setup to install the runway"
+is_setup_msg() { [ "$out" = "$SETUP_MSG" ]; }
+mk_fresh() { mk_case "$1"; rm "$P/.claude/rules/harness.md"; }
+pin() { printf '%s\n' "$1" > "$P/.claude/settings.json"; }
+mk_fresh c5i; pin '{ "enabledPlugins": { "super-bootstrap@super-bootstrap": true } }'; run_hook
+check "exit 0" [ "$rc" -eq 0 ]
+check "exactly one line" [ "$(lines)" = "1" ]
+check "line equals the setup literal" is_setup_msg
+check "names /super-bootstrap:setup" names "/super-bootstrap:setup"
+check "no JSON decision" no_decision
+
+echo "== 5j: pin whitespace variants + CRLF settings.json -> setup line =="
+mk_fresh c5j1; pin '"super-bootstrap@super-bootstrap" : true'; run_hook
+check "space before/after colon" is_setup_msg
+mk_fresh c5j2; pin '"super-bootstrap@super-bootstrap":true'; run_hook
+check "no spaces" is_setup_msg
+mk_fresh c5j3; printf '{\r\n  "enabledPlugins": {\r\n    "super-bootstrap@super-bootstrap":\r\n      true,\r\n    "x": false\r\n  }\r\n}\r\n' > "$P/.claude/settings.json"; run_hook
+check "CRLF + newline before value" is_setup_msg
+
+echo "== 5k: no settings.json / pin false / no pin / other plugin pinned -> silent =="
+mk_fresh c5k1; run_hook
+check "no settings.json: silent" silent
+mk_fresh c5k2; pin '{ "enabledPlugins": { "super-bootstrap@super-bootstrap": false } }'; run_hook
+check "pin false: silent" silent
+mk_fresh c5k3; pin '{ "enabledPlugins": { "axioms@axioms-protocol": true } }'; run_hook
+check "other plugin only: silent" silent
+mk_fresh c5k4; pin '{ "enabledPlugins": { "super-bootstrap@super-bootstrap": false, "axioms@axioms-protocol": true } }'; run_hook
+check "false pin + other true: silent" silent
+
+echo "== 5l: legacy CLAUDE.md + pin true -> legacy line only =="
+mk_legacy c5l; printf '%s\n%s\n' "$H1" "$H2" > "$P/CLAUDE.md"; pin '{ "enabledPlugins": { "super-bootstrap@super-bootstrap": true } }'; run_hook
+check "one migration line, no setup line" is_legacy_msg
+
+echo "== 5m: harness placed + pin true + content equal -> silent =="
+mk_case c5m; pin '{ "enabledPlugins": { "super-bootstrap@super-bootstrap": true } }'; run_hook
+check "no output, exit 0" silent
+
+echo "== 5n: pin true, no harness, shipped asset missing -> setup line (no asset needed) =="
+mk_fresh c5n; pin '{ "enabledPlugins": { "super-bootstrap@super-bootstrap": true } }'; rm "$(asset harness.md)"; run_hook
+check "setup line" is_setup_msg
+
 echo "== 6: CRLF-only difference -> silent =="
 mk_case c6
 sed 's/$/\r/' "$(asset harness.md)" > "$P/.claude/rules/harness.md"

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# runway-drift v1 (plugin-owned SessionStart advisory)
+# runway-drift v2 (plugin-owned SessionStart advisory)
 # Compares four files placed in the consumer repo with the shipped assets by
 # content, and when any pair differs prints ONE line routing to the re-run that
 # re-syncs them:
 #   runway files differ from the shipped assets: <placed paths> — run /super-bootstrap:harness-bootstrap
 # On a legacy repo (placed harness.md absent) it prints a different ONE line,
-# naming the re-run as the migration:
+# naming the re-run as the migration (legacy keeps priority over the fresh-repo line):
 #   CLAUDE.md holds the plugin's workflow sections in the pre-split shape — run /super-bootstrap:harness-bootstrap to migrate them into .claude/rules/harness.md
 #
 #   placed (under $CLAUDE_PROJECT_DIR)             shipped (under $CLAUDE_PLUGIN_ROOT/skills/harness-bootstrap/assets/)
@@ -25,7 +25,11 @@
 # above. Two, not one: a generic heading like `## Git Notes` alone would fire on a
 # hand-written repo. Owned headings are read from the asset at run time, no list
 # here. Any other absent-harness state (no CLAUDE.md, <2 owned headings, asset
-# missing) is silent. A pair is compared only when both sides exist. Every failure
+# missing) is NOT legacy and falls to the fresh-repo check: when the project's
+# .claude/settings.json pins "super-bootstrap@super-bootstrap": true (whitespace
+# variants tolerated, `false` never matches) it prints ONE line routing to setup:
+#   no harness placed in this repo — run /super-bootstrap:setup to install the runway
+# No pin (or no settings.json) is silent. A pair is compared only when both sides exist. Every failure
 # path is silent: exit 0, no output. Never a JSON
 # `decision` — a SessionStart hook's plain stdout on exit 0 reaches the session
 # context; the model relays it.
@@ -45,25 +49,38 @@ ASSETS="$CLAUDE_PLUGIN_ROOT/skills/harness-bootstrap/assets"
 CR=$'\r'
 
 if [ ! -f "$ROOT/.claude/rules/harness.md" ]; then
-  [ -f "$ROOT/CLAUDE.md" ] && [ -f "$ASSETS/harness.md" ] || exit 0
-  md="$(<"$ROOT/CLAUDE.md")" 2>/dev/null || exit 0
-  shipped="$(<"$ASSETS/harness.md")" 2>/dev/null || exit 0
-  md="${md//$CR/}"
-  shipped="${shipped//$CR/}"
-  # owned = newline-delimited `## ` lines of the asset; matched below as a quoted
-  # (literal) substring, so `—`, `&`, `(`, `)` in headings are never pattern chars.
-  owned=$'\n'
-  while IFS= read -r line; do
-    case "$line" in "## "*) owned="$owned$line"$'\n' ;; esac
-  done <<<"$shipped"
-  hits=0
-  while IFS= read -r line; do
-    case "$line" in
-      "## "*) case "$owned" in *$'\n'"$line"$'\n'*) hits=$((hits+1)) ;; esac ;;
-    esac
-  done <<<"$md"
-  [ "$hits" -ge 2 ] || exit 0
-  printf '%s\n' "CLAUDE.md holds the plugin's workflow sections in the pre-split shape — run /super-bootstrap:harness-bootstrap to migrate them into .claude/rules/harness.md"
+  if [ -f "$ROOT/CLAUDE.md" ] && [ -f "$ASSETS/harness.md" ]; then
+    md="$(<"$ROOT/CLAUDE.md")" 2>/dev/null || md=""
+    shipped="$(<"$ASSETS/harness.md")" 2>/dev/null || shipped=""
+    md="${md//$CR/}"
+    shipped="${shipped//$CR/}"
+    # owned = newline-delimited `## ` lines of the asset; matched below as a quoted
+    # (literal) substring, so `—`, `&`, `(`, `)` in headings are never pattern chars.
+    owned=$'\n'
+    while IFS= read -r line; do
+      case "$line" in "## "*) owned="$owned$line"$'\n' ;; esac
+    done <<<"$shipped"
+    hits=0
+    while IFS= read -r line; do
+      case "$line" in
+        "## "*) case "$owned" in *$'\n'"$line"$'\n'*) hits=$((hits+1)) ;; esac ;;
+      esac
+    done <<<"$md"
+    if [ "$hits" -ge 2 ]; then
+      printf '%s\n' "CLAUDE.md holds the plugin's workflow sections in the pre-split shape — run /super-bootstrap:harness-bootstrap to migrate them into .claude/rules/harness.md"
+      exit 0
+    fi
+  fi
+  # Fresh repo: project settings.json pins the plugin enabled. All whitespace is
+  # stripped (builtin pattern expansion) so `"k" : true`, `"k":true` and a value
+  # on the next line all match; `false` never does.
+  [ -f "$ROOT/.claude/settings.json" ] || exit 0
+  st="$(<"$ROOT/.claude/settings.json")" 2>/dev/null || exit 0
+  st="${st//[[:space:]]/}"
+  case "$st" in
+    *'"super-bootstrap@super-bootstrap":true'*)
+      printf '%s\n' "no harness placed in this repo — run /super-bootstrap:setup to install the runway" ;;
+  esac
   exit 0
 fi
 drift=""

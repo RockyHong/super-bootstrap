@@ -392,7 +392,9 @@ and syncs each artifact by its ownership class:
   overwrite-or-keep prompt. Between re-runs a plugin-owned SessionStart hook
   ([`runway-drift.sh`](../../plugins/super-bootstrap/hooks/runway-drift.sh)) advises when the
   placed file, or a placed hook script, differs in content from the shipped asset; in a
-  legacy repo its one line names the re-run as the migration.
+  legacy repo its one line names the re-run as the migration; in a repo with no placed
+  doctrine whose `.claude/settings.json` pins the plugin enabled, its one line routes to
+  `/super-bootstrap:setup`.
 - **`CLAUDE.md` is project-owned whole.** It is seeded once from the skeleton and never
   drift-diffed. A re-run writes only the § Rules / § Planning line of an artifact a sync-report
   row names: it appends, re-points or drops a registration line, and it rewrites a placed doc
