@@ -3,7 +3,9 @@
 # compares four placed runway files with the shipped assets by content (CR
 # ignored) and prints one line when any pair differs; on a legacy repo (placed
 # harness.md absent, CLAUDE.md holding >=2 of the asset's `## ` headings) it
-# prints the one-line migration advisory instead. No version is read.
+# prints the one-line migration advisory instead; on a fresh repo (no harness,
+# not legacy, project settings.json pinning the plugin true) it prints one line
+# routing to /super-bootstrap:setup. No version is read.
 # Zero session dependency: inputs come from CLAUDE_PROJECT_DIR + CLAUDE_PLUGIN_ROOT,
 # so each case points them at fixture dirs written under a temp root.
 #
@@ -172,6 +174,10 @@ check "false pin + other true: silent" silent
 echo "== 5l: legacy CLAUDE.md + pin true -> legacy line only =="
 mk_legacy c5l; printf '%s\n%s\n' "$H1" "$H2" > "$P/CLAUDE.md"; pin '{ "enabledPlugins": { "super-bootstrap@super-bootstrap": true } }'; run_hook
 check "one migration line, no setup line" is_legacy_msg
+
+echo "== 5l2: one owned heading (not legacy) + pin true -> setup line =="
+mk_legacy c5l2; printf '# proj\n\n%s\n\n## My Own Section\n' "$H1" > "$P/CLAUDE.md"; pin '{ "enabledPlugins": { "super-bootstrap@super-bootstrap": true } }'; run_hook
+check "falls through to the setup line" is_setup_msg
 
 echo "== 5m: harness placed + pin true + content equal -> silent =="
 mk_case c5m; pin '{ "enabledPlugins": { "super-bootstrap@super-bootstrap": true } }'; run_hook

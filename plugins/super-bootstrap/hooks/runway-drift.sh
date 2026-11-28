@@ -29,8 +29,10 @@
 # .claude/settings.json pins "super-bootstrap@super-bootstrap": true (whitespace
 # variants tolerated, `false` never matches) it prints ONE line routing to setup:
 #   no harness placed in this repo — run /super-bootstrap:setup to install the runway
-# No pin (or no settings.json) is silent. A pair is compared only when both sides exist. Every failure
-# path is silent: exit 0, no output. Never a JSON
+# No pin (or no settings.json) is silent.
+#
+# A pair is compared only when both sides exist. Every failure path is silent:
+# exit 0, no output. Never a JSON
 # `decision` — a SessionStart hook's plain stdout on exit 0 reaches the session
 # context; the model relays it.
 #
