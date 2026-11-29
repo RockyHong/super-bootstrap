@@ -32,3 +32,7 @@
   - C — no plugin change: the consumer edits its own line; close the card, keep PARK-8a7z watching. Size: zero. Every future migration keeps producing the false sentence.
 - recommendation: A, plus the `claude-md-skeleton.md:54` family line. The defect is born in the migration, and the migration is already the one sanctioned rewrite of a legacy `CLAUDE.md` (`SKILL.md:311`). The fix is small and needs no new lane. The harm is wording only, so B's new write lane does not earn its cost. The known already-migrated repo (`magnetized-remake`) can take a one-line hand edit.
 - settles by: preference / priority (ROI on a wording-only harm across an untracked fleet, `docs/parked.md:67`) — the user's. Choosing B also asks whether it re-walks `docs/decisions.md:101`. Fleet size: no measurement reaches it from this repo; a count of consumer repos still pre-split needs the author's device inventory (private authority).
+
+## Amendment — 2026-11-29 · user ruling on the surface Verdict
+
+Ruled: option A plus the `claude-md-skeleton.md:54` family line — fix now. Device census at ruling: 6 of 16 legacy repos under `D:/Git` carry the pre-v7 § Rules lead verbatim, so each future migration hits it. Already-split repos carrying it (Claudia, QuickCut, magnetized-remake) take a one-line hand edit in their own sessions.

@@ -84,6 +84,12 @@ Spec-coupled items may replace **Watching for** / **Fires on** with a `surface-o
 **Watching for:** a note or issue from a consumer repo naming one of the shapes the README's upgrade note asks users to report: an old `CLAUDE.md` line in neither new file nor on the drop list the user saw; old plugin text kept as the repo's own line (the walk kept the `karpathy-guidelines` pointer this way); one of the four checks failing, or the run stopping on a case the brief does not cover; the regular sync after it proposing section by section again (state detection read the repo wrong).
 **Fires on:** one such report → promote to a BUG card with that repo's old `CLAUDE.md` as the fixture.
 
+### PARK-p4q7 — a migrated table-row fork lands as a lone headerless row in the additions section
+
+**Logged:** 2026-11-29 · **Source:** `BUG-m6tp` triage — the defect is real (`harness-bootstrap` § Doctrine migration step 5 keeps the line "whole and unreworded"; `line-coverage.sh` enforces it verbatim), its harm is rendering only, and a census of this device's legacy repos found 0 of 9 carrying a repo-own fork of a cluster-routing row. Fix shape when it fires: the label line carries the table header + separator above a row-class kept line; `line-coverage.sh` unchanged.
+**Watching for:** a legacy migration whose step-4 "Kept as additions" list holds a table row.
+**Fires on:** that migration, or the next edit to § Doctrine migration step 5 → fold the header clause in with it.
+
 ## Sweep log
 
 *(overwrite in place at each sweep — what was removed and why, no running chronicle)*

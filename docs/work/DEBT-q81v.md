@@ -29,3 +29,7 @@
   - D — Close as won't-fix. Rounds 1 and 2 follow from a rule that ships on purpose, round 3 is not this repo's, and round 4 is one-time. Record it in `docs/decisions.md`.
 - recommendation: B. It removes the only round this repo owns that adds a cycle (round 4), and it sets the user's expectation for the two structural rounds at a cost of a few SKILL.md lines plus one RED check. C pays a phased build and breaks a doctrine rule to merge two rounds that are ordered on purpose.
 - settles by: preference / priority (the user's ROI call between B, A and D). C would also need a decisions-row reversal of the ordered build → doc-sync rule. If the user wants measured frequency instead of the tag-diff estimate, run a `dispatched probe`: count `harness-bootstrap` re-runs and their ask rounds across consumer transcripts.
+
+## Amendment — 2026-11-29 · user ruling on the surface Verdict
+
+Ruled: option B (round 4 pulled into Block 2 as a drafted `paths:` row the runway writes on approval, plus an up-front round map in Block 1) — fix now, in the same session as `BUG-64v9` (both edit `harness-bootstrap/SKILL.md`).
