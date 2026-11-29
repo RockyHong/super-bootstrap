@@ -1,0 +1,6 @@
+# BUG-64v9 — Seeded CLAUDE.md § Rules lead says every rule is path-scoped, but the placed doctrine loads eagerly
+
+**Logged:** 2026-11-29 · **Source:** device note from `magnetized-remake` (handoff, 2026-11-29T06:12:25Z), a legacy → split migration + 5.10.2 → 7.4.0 re-sync of a consumer Godot repo
+**Problem:** `assets/claude-md-skeleton.md` § Rules opens "`.claude/rules/*.md` files attach to file reads via `paths:` frontmatter — full-body rule fires at the decision moment, zero ambient cost when irrelevant", but `assets/harness.md` ships with no frontmatter, so the placed `.claude/rules/harness.md` loads in every session — the rules-index skeleton itself says "A rule with no frontmatter at all takes the same eager lane". A cold harness audit in the consumer flagged it. CLAUDE.md is seed-once and project-owned, so already-seeded consumers keep the old wording unless a sync lane reaches it. (scope per the magnetized-remake note, unconfirmed)
+**Area:** `plugins/super-bootstrap/skills/harness-bootstrap/assets/claude-md-skeleton.md` § Rules; dogfood `CLAUDE.md` § Rules
+**Prior:** Scope the sentence to path-scoped rules and name `harness.md` as the eager exception (the note's suggestion).
