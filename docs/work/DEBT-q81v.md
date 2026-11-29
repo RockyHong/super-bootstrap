@@ -1,6 +1,0 @@
-# DEBT-q81v — A split-state re-sync asks the user in four separate rounds
-
-**Logged:** 2026-11-29 · **Source:** device note from `magnetized-remake` (handoff, 2026-11-29T06:12:25Z), a legacy → split migration + 5.10.2 → 7.4.0 re-sync of a consumer Godot repo
-**Problem:** On a split-state re-sync with 14 drifted rows the user was asked four times: the Block 2 drift list; then the commit door's doc-sync list (the cold scan found a doc the approved drift made stale — `docs/agents/triage-labels.md` still read `blocked on {party}` after `docs/work/README.md` moved to `waiting on {party}`); then the harness-audit findings (the audit gate runs because the hook is installed); and Phase 3 § Doc-rule coverage told the user to add a `paths:` tail by hand, which the audit then raised again. The user asked whether the session was looping. The gates run sync → commit door → audit, each asking in its own round. (scope per the magnetized-remake note, unconfirmed)
-**Area:** `plugins/super-bootstrap/skills/harness-bootstrap/SKILL.md` (Block 1/2, Phase 3 § Doc-rule coverage), its hand-off to `/super-bootstrap:commit` and the audit
-**Prior:** Draft the approved-as-recommended tree once Block 1 is enumerated, run doc-sync and the audit over it, and put drift + doc-sync + audit + coverage-tail rows to the user as one list (the note's suggestion).

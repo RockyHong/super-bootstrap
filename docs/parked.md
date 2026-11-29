@@ -84,6 +84,12 @@ Spec-coupled items may replace **Watching for** / **Fires on** with a `surface-o
 **Watching for:** a note or issue from a consumer repo naming one of the shapes the README's upgrade note asks users to report: an old `CLAUDE.md` line in neither new file nor on the drop list the user saw; old plugin text kept as the repo's own line (the walk kept the `karpathy-guidelines` pointer this way); one of the four checks failing, or the run stopping on a case the brief does not cover; the regular sync after it proposing section by section again (state detection read the repo wrong).
 **Fires on:** one such report → promote to a BUG card with that repo's old `CLAUDE.md` as the fixture.
 
+### PARK-3gkb — a split-state re-sync asks the user in separate rounds (drift list, doc-sync, audit, coverage tail)
+
+**Logged:** 2026-11-29 · **Source:** `DEBT-q81v` demotion — one report (`magnetized-remake`, four rounds on a 5.10.2 → 7.4.0 jump with 14 drifted rows); the fix is a redesign of the `harness-bootstrap` → commit door → audit hand-off, out of proportion to one large-jump re-sync
+**Watching for:** a routine re-sync (one minor version, a few drifted rows) that still asks the user in three or more separate rounds.
+**Fires on:** a second such report from any consumer → promote to a DEBT card with that run as the fixture.
+
 ## Sweep log
 
 *(overwrite in place at each sweep — what was removed and why, no running chronicle)*
