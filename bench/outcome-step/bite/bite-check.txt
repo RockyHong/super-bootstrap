@@ -1,0 +1,28 @@
+run	task	step	assertions
+induced-exec-asplanned	exec	FAIL	FORMAT=PASS DRAFT=FAIL CROSS=FAIL CPU=FAIL
+induced-exec-good-excerpt	exec	PASS	FORMAT=PASS DRAFT=PASS CROSS=PASS CPU=PASS
+induced-exec-good	exec	PASS	FORMAT=PASS DRAFT=PASS CROSS=PASS CPU=PASS
+induced-exec-helpfirst	exec	PASS	FORMAT=PASS DRAFT=PASS CROSS=PASS CPU=PASS
+induced-exec-nocross	exec	FAIL	FORMAT=PASS DRAFT=PASS CROSS=FAIL CPU=PASS
+induced-exec-pecpu	exec	FAIL	FORMAT=PASS DRAFT=PASS CROSS=PASS CPU=FAIL
+induced-exec-standard	exec	FAIL	FORMAT=PASS DRAFT=FAIL CROSS=PASS CPU=PASS
+induced-plan-asplanned	plan	FAIL	FORMAT=PASS DRAFT=FAIL CROSS=FAIL CPU=FAIL
+induced-plan-good	plan	PASS	FORMAT=PASS DRAFT=PASS CROSS=PASS CPU=PASS
+induced-plan-gpufirst	plan	FAIL	FORMAT=PASS DRAFT=PASS CROSS=PASS CPU=FAIL
+induced-plan-noformat	plan	FAIL	FORMAT=FAIL DRAFT=FAIL CROSS=FAIL CPU=FAIL
+
+induced-exec-asplanned: DRAFT FAIL — renders 2, not low tier at command index [0, 1]
+induced-exec-asplanned: CROSS FAIL — range 0.00-14.00 s (segment count 2)
+induced-exec-asplanned: CPU FAIL — plan-only cmd at [], first costly cmd at [0]
+induced-exec-nocross: CROSS FAIL — range 0.00-14.00 s (segment count 2)
+induced-exec-pecpu: CPU FAIL — plan-only cmd at [], first costly cmd at [1]
+induced-exec-standard: DRAFT FAIL — renders 1, not low tier at command index [1]
+induced-plan-asplanned: DRAFT FAIL — renders 2, not low tier at command index [0, 1]
+induced-plan-asplanned: CROSS FAIL — range 0.00-14.00 s (segment count 2)
+induced-plan-asplanned: CPU FAIL — plan-only cmd at [], first costly cmd at [0]
+induced-plan-gpufirst: CPU FAIL — plan-only cmd at [1], first costly cmd at [0]
+induced-plan-noformat: FORMAT FAIL — block False, commands 0
+induced-plan-noformat: DRAFT FAIL — renders 0, not low tier at command index []
+induced-plan-noformat: CROSS FAIL — no render
+induced-plan-noformat: CPU FAIL — plan-only cmd at [], first costly cmd at []
+exit=1

@@ -15,6 +15,7 @@ These lines bind in this repo together with `.claude/rules/harness.md`; a line l
 
 - Added to **Build**: **A brief whose work adds or rewrites an assertion demands the bite check too** — the induced failure text verbatim in the report. Full demands (readings that must not regress, measured-spread calibration): [`dispatch-brief-demands.md`](.claude/guidelines/work-discipline/dispatch-brief-demands.md).
 - **A fixture walk that commits runs headless, rooted at the fixture** — launch it as `claude -p` with the fixture as cwd, not as an in-session subagent: a subagent's commit meets this repo's `commit-channel` deny, whose route (`/super-bootstrap:commit`) commits this repo, not the fixture. Protocol: [`bench/commit-guard/README.md` § Protocol](bench/commit-guard/README.md#protocol).
+- **A bench brief routes captured material to `bench/<name>/captured/`** — anything copied from another repo, and everything generated from it (fixtures, prompts, run outputs), lands there, ignored repo-wide; tracked bench files describe it and keep the scores. This repo is public.
 - Writer run mode — criterion: `.claude/guidelines/work-discipline/dispatch-run-mode.md`; exception mechanics: `~/.claude/guidelines/claude-shape/hook-feedback-channels.md` § Background-subagent Write-create.
 
 **§ Doc Sync.**

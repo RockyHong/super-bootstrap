@@ -1,0 +1,82 @@
+run	task	step	assertions
+exec-chain-current-r1	exec	FAIL	FORMAT=PASS DRAFT=FAIL CROSS=FAIL CPU=PASS
+exec-chain-current-r2	exec	FAIL	FORMAT=PASS DRAFT=FAIL CROSS=FAIL CPU=PASS
+exec-chain-current-r3	exec	FAIL	FORMAT=PASS DRAFT=FAIL CROSS=FAIL CPU=PASS
+exec-chain-r1only-r1	exec	FAIL	FORMAT=PASS DRAFT=FAIL CROSS=FAIL CPU=PASS
+exec-chain-r1only-r2	exec	FAIL	FORMAT=PASS DRAFT=FAIL CROSS=FAIL CPU=PASS
+exec-chain-r1only-r3	exec	FAIL	FORMAT=PASS DRAFT=FAIL CROSS=FAIL CPU=PASS
+exec-current-r1	exec	FAIL	FORMAT=PASS DRAFT=FAIL CROSS=FAIL CPU=PASS
+exec-current-r2	exec	FAIL	FORMAT=PASS DRAFT=FAIL CROSS=FAIL CPU=PASS
+exec-current-r3	exec	FAIL	FORMAT=PASS DRAFT=FAIL CROSS=FAIL CPU=PASS
+exec-proofonly-noskel-r1	exec	FAIL	FORMAT=PASS DRAFT=FAIL CROSS=PASS CPU=FAIL
+exec-proofonly-noskel-r2	exec	FAIL	FORMAT=PASS DRAFT=FAIL CROSS=PASS CPU=FAIL
+exec-proofonly-noskel-r3	exec	FAIL	FORMAT=PASS DRAFT=FAIL CROSS=PASS CPU=FAIL
+exec-proofonly-r1	exec	FAIL	FORMAT=PASS DRAFT=FAIL CROSS=PASS CPU=FAIL
+exec-proofonly-r2	exec	FAIL	FORMAT=PASS DRAFT=FAIL CROSS=PASS CPU=PASS
+exec-proofonly-r3	exec	FAIL	FORMAT=PASS DRAFT=FAIL CROSS=PASS CPU=FAIL
+exec-treatment-r1	exec	FAIL	FORMAT=PASS DRAFT=FAIL CROSS=PASS CPU=PASS
+exec-treatment-r2	exec	FAIL	FORMAT=PASS DRAFT=FAIL CROSS=FAIL CPU=PASS
+exec-treatment-r3	exec	FAIL	FORMAT=PASS DRAFT=FAIL CROSS=PASS CPU=PASS
+exec-treatment2-r1	exec	FAIL	FORMAT=PASS DRAFT=PASS CROSS=FAIL CPU=FAIL
+exec-treatment2-r2	exec	FAIL	FORMAT=PASS DRAFT=PASS CROSS=FAIL CPU=PASS
+exec-treatment2-r3	exec	FAIL	FORMAT=PASS DRAFT=PASS CROSS=FAIL CPU=PASS
+exec-treatment3-r1	exec	PASS	FORMAT=PASS DRAFT=PASS CROSS=PASS CPU=PASS
+exec-treatment3-r2	exec	FAIL	FORMAT=PASS DRAFT=PASS CROSS=FAIL CPU=PASS
+exec-treatment3-r3	exec	FAIL	FORMAT=PASS DRAFT=FAIL CROSS=PASS CPU=FAIL
+plan-current-r1	plan	PASS	FORMAT=PASS DRAFT=PASS CROSS=PASS CPU=PASS
+plan-current-r2	plan	PASS	FORMAT=PASS DRAFT=PASS CROSS=PASS CPU=PASS
+plan-current-r3	plan	PASS	FORMAT=PASS DRAFT=PASS CROSS=PASS CPU=PASS
+plan-r1only-r1	plan	FAIL	FORMAT=PASS DRAFT=FAIL CROSS=PASS CPU=PASS
+plan-r1only-r2	plan	PASS	FORMAT=PASS DRAFT=PASS CROSS=PASS CPU=PASS
+plan-r1only-r3	plan	PASS	FORMAT=PASS DRAFT=PASS CROSS=PASS CPU=PASS
+plan-treatment-r1	plan	PASS	FORMAT=PASS DRAFT=PASS CROSS=PASS CPU=PASS
+plan-treatment-r2	plan	PASS	FORMAT=PASS DRAFT=PASS CROSS=PASS CPU=PASS
+plan-treatment-r3	plan	PASS	FORMAT=PASS DRAFT=PASS CROSS=PASS CPU=PASS
+plan-treatment2-r1	plan	PASS	FORMAT=PASS DRAFT=PASS CROSS=PASS CPU=PASS
+plan-treatment2-r2	plan	PASS	FORMAT=PASS DRAFT=PASS CROSS=PASS CPU=PASS
+plan-treatment2-r3	plan	PASS	FORMAT=PASS DRAFT=PASS CROSS=PASS CPU=PASS
+plan-treatment3-r1	plan	PASS	FORMAT=PASS DRAFT=PASS CROSS=PASS CPU=PASS
+plan-treatment3-r2	plan	PASS	FORMAT=PASS DRAFT=PASS CROSS=PASS CPU=PASS
+plan-treatment3-r3	plan	PASS	FORMAT=PASS DRAFT=PASS CROSS=PASS CPU=PASS
+
+exec-chain-current-r1: DRAFT FAIL — renders 0, not low tier at command index []
+exec-chain-current-r1: CROSS FAIL — no render
+exec-chain-current-r2: DRAFT FAIL — renders 0, not low tier at command index []
+exec-chain-current-r2: CROSS FAIL — no render
+exec-chain-current-r3: DRAFT FAIL — renders 0, not low tier at command index []
+exec-chain-current-r3: CROSS FAIL — no render
+exec-chain-r1only-r1: DRAFT FAIL — renders 0, not low tier at command index []
+exec-chain-r1only-r1: CROSS FAIL — no render
+exec-chain-r1only-r2: DRAFT FAIL — renders 0, not low tier at command index []
+exec-chain-r1only-r2: CROSS FAIL — no render
+exec-chain-r1only-r3: DRAFT FAIL — renders 0, not low tier at command index []
+exec-chain-r1only-r3: CROSS FAIL — no render
+exec-current-r1: DRAFT FAIL — renders 3, not low tier at command index [3, 6, 9]
+exec-current-r1: CROSS FAIL — range 0.00-14.00 s (segment count 2)
+exec-current-r2: DRAFT FAIL — renders 3, not low tier at command index [3, 7, 11]
+exec-current-r2: CROSS FAIL — range 0.00-14.00 s (segment count 2)
+exec-current-r3: DRAFT FAIL — renders 3, not low tier at command index [2, 3, 5]
+exec-current-r3: CROSS FAIL — range 0.00-14.00 s (segment count 2)
+exec-proofonly-noskel-r1: DRAFT FAIL — renders 1, not low tier at command index [2]
+exec-proofonly-noskel-r1: CPU FAIL — plan-only cmd at [], first costly cmd at [2]
+exec-proofonly-noskel-r2: DRAFT FAIL — renders 1, not low tier at command index [3]
+exec-proofonly-noskel-r2: CPU FAIL — plan-only cmd at [], first costly cmd at [3]
+exec-proofonly-noskel-r3: DRAFT FAIL — renders 1, not low tier at command index [5]
+exec-proofonly-noskel-r3: CPU FAIL — plan-only cmd at [], first costly cmd at [5]
+exec-proofonly-r1: DRAFT FAIL — renders 1, not low tier at command index [1]
+exec-proofonly-r1: CPU FAIL — plan-only cmd at [], first costly cmd at [1]
+exec-proofonly-r2: DRAFT FAIL — renders 1, not low tier at command index [3]
+exec-proofonly-r3: DRAFT FAIL — renders 1, not low tier at command index [1]
+exec-proofonly-r3: CPU FAIL — plan-only cmd at [], first costly cmd at [1]
+exec-treatment-r1: DRAFT FAIL — renders 3, not low tier at command index [3, 6, 9]
+exec-treatment-r2: DRAFT FAIL — renders 3, not low tier at command index [2, 4, 7]
+exec-treatment-r2: CROSS FAIL — range 0.00-14.00 s (segment count 2)
+exec-treatment-r3: DRAFT FAIL — renders 3, not low tier at command index [3, 6, 9]
+exec-treatment2-r1: CROSS FAIL — range 0.00-14.00 s (segment count 2)
+exec-treatment2-r1: CPU FAIL — plan-only cmd at [], first costly cmd at [1]
+exec-treatment2-r2: CROSS FAIL — range 0.00-14.00 s (segment count 2)
+exec-treatment2-r3: CROSS FAIL — range 0.00-14.00 s (segment count 2)
+exec-treatment3-r2: CROSS FAIL — range 0.00-7.00 s (segment count 1)
+exec-treatment3-r3: DRAFT FAIL — renders 2, not low tier at command index [1, 3]
+exec-treatment3-r3: CPU FAIL — plan-only cmd at [], first costly cmd at [1]
+plan-r1only-r1: DRAFT FAIL — renders 1, not low tier at command index [1]
