@@ -90,6 +90,12 @@ Spec-coupled items may replace **Watching for** / **Fires on** with a `surface-o
 **Watching for:** a legacy migration whose step-4 "Kept as additions" list holds a table row.
 **Fires on:** that migration, or the next edit to § Doctrine migration step 5 → fold the header clause in with it.
 
+### PARK-ewnz — a doctrine turn-end line for a gateway that ends its turn on a status statement
+
+**Logged:** 2026-11-29 · **Source:** `GAP-b5az` triage, option B — the card's failure 1 (a consumer session listed three audit minors from its own post-commit audit as "要改就另開一次" instead of fixing them) is gateway turn-end behavior that no door's hand-off reaches; `harness-bootstrap` § Phase 3 now ends every hand-off on a Next line. Candidate: one `assets/harness.md` line — every turn ends on a decision for the user or the next actionable, and small in-scope work is done rather than stated. `docs/decisions.md`'s GAP-q07k and DEBT-sxck rows found doctrine wording did not move behavior where an artifact's shape did, so it needs a RED against a no-guidance control first.
+**Watching for:** a second turn, in any repo, that ends on a status statement or defers small in-scope work after a door's hand-off already ended on its Next line.
+**Fires on:** that turn → promote to a GAP card carrying the RED recipe (a sync run with deferrable minors, doctrine arm vs control).
+
 ## Sweep log
 
 *(overwrite in place at each sweep — what was removed and why, no running chronicle)*

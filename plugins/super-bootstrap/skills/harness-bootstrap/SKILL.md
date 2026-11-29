@@ -783,21 +783,21 @@ Commit message: `chore: scaffold harness pipeline` on fresh repos, `chore: sync 
 
 After committing (or reporting no changes needed), present results based on repo state:
 
-**First-run (just scaffolded)** — render the block verbatim, no additions, before § 2c deletes the sync report; each `{If …}` line resolves to its quoted text or drops; the command literals stay untranslated:
+**First-run (just scaffolded)** — render the block verbatim, no additions, before § 2c deletes the sync report; each `{If …}` line resolves to its quoted text or drops, and the `{Next line …}` placeholder resolves per § Next move; the command literals stay untranslated:
 
 ```
 **Generic runway installed.** The workflow doctrine loads from `.claude/rules/harness.md` (plugin-owned, re-placed whole on re-run — the repo's own additions go in `CLAUDE.md`). Skeleton `docs/techstack.md` and `docs/overview.md` carry detected facts (empty on greenfield) — grown sections fill via doc-sync as features land. The core plugin pin (super-bootstrap) sits in `.claude/settings.json`; a clone on another machine installs the plugin once with `claude plugin install super-bootstrap@super-bootstrap`, and a cloud session loads no repo-declared plugin, so install it there from the cloud environment's Setup script: https://github.com/RockyHong/super-bootstrap#cloud-sessions. Everything this run installed is in the scaffold commit — `git show --stat HEAD`.
-
-{If product skeletons are empty (greenfield): "`docs/overview.md` / `docs/techstack.md` are empty skeletons — `/super-bootstrap:setup` seeds GAP cards for them and surfaces the resolve gate."}
 
 {If any rule files were seeded: "Path-scoped rules seeded in `.claude/rules/` ({list seeded rules}). They auto-load on file match — full ammo at the decision moment, summary mirrored in CLAUDE.md § Rules. Add more rule files when path-scoped patterns emerge."}
 
 {If this run inserted language-server pins, one line per pin: "`{pin}` pinned — install its language server: `{command}`."}
 
 {If this run skipped language-server pins for a user-scope key, one line per pin: "`{pin}` not pinned — `~/.claude/settings.json` sets `{key}`; a clone on another machine gets no pin for this language."}
+
+{Next line — § Next move.}
 ```
 
-**Re-run / sync pass** — assembled per run from the fragments below, not rendered verbatim:
+**Re-run / sync pass** — assembled per run from the fragments below, not rendered verbatim, and closed by the Next line (§ Next move):
 
 > **Pipeline synced.** {N items updated, M already current.}{If a commit landed: " Its full file list: `git show --stat HEAD`."}{If Skeleton-block migration moved a block: " Migrated {blocks moved} from CLAUDE.md to {destinations} — `CLAUDE.md` now {old line count} → {new line count} lines."}{If rule files added: " Rules: +K seeded, summary updated in CLAUDE.md § Rules."}{If language-server pins inserted, per pin: " `{pin}` pinned — install its language server: `{command}`."}{If language-server pins skipped for a user-scope key, per pin: " `{pin}` not pinned — `~/.claude/settings.json` sets `{key}`; a clone on another machine gets no pin for this language."}{If § 2b Retired artifacts kept a file for its consumer content, per file: " `{file}` kept — it holds content of this repo beside the retired plugin contract; the runway no longer ships or reads it."}
 
@@ -812,9 +812,16 @@ Read the row back and print this block once, directly under the sync line, its f
 >
 > Detected this run: manifest `{manifest file, or "none"}` · runtime `{runtime + version, or "none"}` · framework `{framework, or "none"}`.
 >
-> Edit those five sections by hand from those facts and from the repo itself, and commit them; a fact shown as "none" was not detected, so fill it by reading the repo's source and build files. This run changed nothing in them.
+> This run changed nothing in them. A fact shown as "none" was not detected, so fill it by reading the repo's source and build files.
 
 The advisory step completes when that block has printed with all five section names and the row's facts substituted in. It has no approval prompt and no on-disk effect — the runway writes none of the five.
+
+**Next move — every Phase 3 hand-off ends on one Next line.** It names the user's decision or the next actionable, taking the first case that holds:
+
+1. A `facts:` row printed the stale-facts block → "**Next:** edit the five sections above by hand from those facts and the repo, then commit them with `/super-bootstrap:commit`."
+2. `/super-bootstrap:setup` ran this skill → no line; setup's own steps follow.
+3. First run on empty product skeletons (greenfield) → "**Next:** `/super-bootstrap:setup` — it seeds GAP cards for the empty `docs/overview.md` / `docs/techstack.md` and surfaces the resolve gate."
+4. Otherwise → "**Next:** `/super-bootstrap:needs-me` to pick the next item."
 
 ## Principles
 
