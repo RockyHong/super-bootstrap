@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # rule-paths-coverage.sh — does each placed doc rule fire on the repo's declared doc
-# surface? harness-bootstrap runs `check` at placement and on re-run; it warns, it never
-# writes to a rule (the consumer adds the printed line to the rule's `paths:` tail).
+# surface? harness-bootstrap runs `check` at placement and on re-run; it reports, it never
+# writes to a rule (harness-bootstrap appends each printed entry on its approved row).
 #
 # Usage (run from the repo root):
 #   bash rule-paths-coverage.sh check
