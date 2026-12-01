@@ -1,0 +1,6 @@
+# BUG-8xne — needs-me reads only the current checkout's cards, so open work on unmerged branches reports stale
+
+**Logged:** 2026-12-01 · **Source:** note from `rockyhong__projectnorthstar` (handoff, 2026-11-30), read via `/read-notes`
+**Problem:** `/super-bootstrap:needs-me` (and any "what work is open" read) scans only the current checkout's `docs/work/`. In ProjectNorthStar the open cards are spread across unmerged `proto/*` branches and worktrees — `GAP-j18k`'s pass verdict lives only on `proto/feast-field` (worktree `D:/Git/Games/ProjectNorthStar.wt-feast-field`), `GAP-xqz4` only on `proto/sort-fusion` (worktree `D:/Git/Games/ProjectNorthStar.wt-sort-fusion`). A 2026-12-01 session on `proto/life-board` answered "which directions are not done yet" from its own branch and reported an already-passed prototype as not done (scope per the sender's note, unconfirmed).
+**Area:** `plugins/super-bootstrap/skills/needs-me/`; possibly `session-continue` and any other open-work reader
+**Prior:** sender's proposed shape — enumerate `git worktree list` plus unmerged local branches, read each card via `git show <branch>:docs/work/<card>`, take the branch whose thread is newest per card, and tag each card with the branch it sits on.
