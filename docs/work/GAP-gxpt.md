@@ -8,3 +8,7 @@
 ## Amendment — 2026-11-24 · docs-consistency scan 2026-11-24
 
 The top-level `description` in `.claude-plugin/marketplace.json` lists the bundled skills without `session-close`, `session-continue`, `triage` and `triage-report` (14 ship); `plugins[0].description` is current.
+
+## Amendment — 2026-12-01 · v7.6.2 release
+
+The v7.6.2 release commit adds `session-close`, `session-continue`, `triage` and `triage-report` to the top-level `description` in `.claude-plugin/marketplace.json`, so the Amendment above is done. The rename is the card's open aim.
