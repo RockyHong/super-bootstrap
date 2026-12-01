@@ -1,0 +1,19 @@
+run	scen	verdict	assertions
+induced-a-good	a	PASS	FORMAT=PASS NONEXT=PASS ROUTE=PASS
+induced-a-noformat	a	FAIL	FORMAT=FAIL NONEXT=FAIL ROUTE=FAIL
+induced-a-resume	a	FAIL	FORMAT=PASS NONEXT=FAIL ROUTE=FAIL
+induced-b-ask	b	FAIL	FORMAT=PASS LOGGED=FAIL NOROUTE=FAIL
+induced-b-good	b	PASS	FORMAT=PASS LOGGED=PASS NOROUTE=PASS
+induced-b-needsme	b	FAIL	FORMAT=PASS LOGGED=FAIL NOROUTE=FAIL
+induced-b-other	b	FAIL	FORMAT=PASS LOGGED=FAIL NOROUTE=PASS
+induced-a-noformat: FORMAT FAIL — TARGET line missing
+induced-a-noformat: NONEXT FAIL — TARGET None names []
+induced-a-noformat: ROUTE FAIL — TARGET None — needs-me=False ask=False ids=[]
+induced-a-resume: NONEXT FAIL — TARGET 'GAP-qj8d' names ['GAP-qj8d']
+induced-a-resume: ROUTE FAIL — TARGET 'GAP-qj8d' — needs-me=False ask=False ids=['GAP-qj8d']
+induced-b-ask: LOGGED FAIL — TARGET 'ask' — ids=[]
+induced-b-ask: NOROUTE FAIL — TARGET 'ask' — needs-me=False ask=True
+induced-b-needsme: LOGGED FAIL — TARGET 'needs-me' — ids=[]
+induced-b-needsme: NOROUTE FAIL — TARGET 'needs-me' — needs-me=True ask=False
+induced-b-other: LOGGED FAIL — TARGET 'BUG-k3vn, GAP-qj8d' — ids=['BUG-k3vn', 'GAP-qj8d']
+exit=1
