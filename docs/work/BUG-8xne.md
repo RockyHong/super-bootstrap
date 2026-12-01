@@ -30,3 +30,7 @@
 ## Design — 2026-12-01
 
 Option **B + D's one line**, settled by the gateway's climb against the aligned aim, not a user ruling. Settling source: the aim is that an open-work read shows card state that sits only on an unmerged branch or worktree, not a stale or missing state. A only tags a card and leaves a branch-only pass Verdict unread, so the lens and the "look done" line stay wrong — it misses the aim. C needs a "newest" rule and a deleted-on-one-branch rule that no spec holds, and it hides divergence. B meets the aim. The card's Problem line names "any 'what work is open' read" and the Verdict's card correction shows the incident was an ad-hoc question, so D's doctrine line is in the aim too. No `docs/decisions.md` row closes either. The doctrine line lands in the same `assets/harness.md` pass as `BUG-45fb` if that card's verdict also edits the doctrine.
+
+## Progress — 2026-12-01
+
+The D line did not ride `BUG-45fb`'s doctrine pass: it is behavior-shaping and its RED needs this card's own fixture (a card whose pass Verdict sits only on an unmerged branch). Next: build B (needs-me, session-continue, session-close) and D together, RED first on that fixture.
