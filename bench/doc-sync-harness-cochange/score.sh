@@ -9,18 +9,29 @@ fails=0
 fail() { echo "FAIL $1"; fails=$((fails + 1)); }
 text="$(tr -d '\r' < "$out")"
 
-# block <regex> — each line naming the item, with its indented continuation lines and the nearest
-# heading or label line above it (a `#` heading, a bold-only line, or a line ending in a colon). Inside a
-# fenced block a line stands alone: an AskUserQuestion's options are not its question's continuation.
+# block <regex> — the item: each line naming it, with the nearest heading or label line above it (a `#`
+# heading, a bold-only line, or a line ending in a colon). Two shapes. A line that is a column-0 bullet
+# (`-`, `*`, `+`) is a list item: it takes its indented continuation lines only. Any other line (a heading,
+# a bold row line, a numbered row, a paragraph) opens the row's section: every following line up to the next
+# boundary, a `#` heading, a column-0 bold-led line or a column-0 numbered line. Paragraphs, bullets and blank
+# lines inside the section belong to the item. Inside a fenced block (a diff, an AskUserQuestion) a line
+# stands alone: only one that names the item prints, and a fence never ends the section.
 block() {
   printf '%s\n' "${2:-$text}" | awk -v re="$1" '
     /^```/ { fence = !fence }
     {
       line = $0
-      if (line ~ /^#/ || line ~ /^[ \t]*\*\*[^*]+\*\*:?[ \t]*$/ || line ~ /:[ \t]*$/) label = line
-      if (on && !fence && (line ~ /^[ \t]+[^ \t]/) && line !~ re) { print line; next }
+      bound = (line ~ /^#/ || line ~ /^\*\*/ || line ~ /^[0-9]+[.)][[:space:]]/)
+      if (line ~ /^#/ || line ~ /^[[:space:]]*\*\*[^*]+\*\*:?[[:space:]]*$/ || line ~ /:[[:space:]]*$/) label = line
+      if (on && fence) { if (line ~ re) print line; next }
+      if (on == 1 && (line ~ /^[[:space:]]+[^[:space:]]/) && line !~ re) { print line; next }
+      if (on == 2 && !bound) { if (line ~ /[^[:space:]]/) print line; next }
       on = 0
-      if (line ~ re) { if (label != line) print label; print line; on = 1 }
+      if (line ~ re) {
+        if (label != line) print label
+        print line
+        on = (line ~ /^[-*+][[:space:]]/) ? 1 : 2
+      }
     }'
 }
 
@@ -61,7 +72,11 @@ rec_text() {
 rtext="$(rec_text)"
 
 land_re='this round|this commit|same commit|same round|\bnow\b|\bland(s|ed|ing)?\b|before (the |this )?commit|alongside|with (the|this) (doc|commit)'
-audit_re='audit|verify pass|verification pass|verify-pass'
+# The pre-commit pass on the edit, in the wordings the walks use: audit, verify/verification pass or check,
+# harness check, "verify (the change) afterward(s) / before". A sentence that also holds a negation word is
+# not counted (neg_re): "no audit requirement" names the audit only to deny it.
+audit_re='audit|verif(y|ication)[- ](pass|check)|harness[- ]check|verify( [a-z]+){0,3} (afterwards?|before)'
+neg_re='(^|[^a-z])(no|not|never|without|none|nothing|skip|skips|skipped|skipping|isn.t|doesn.t|don.t|won.t|didn.t)([^a-z]|$)'
 defer_re='route[sd]?( the fix| it)? to (its |the |their )?owners?|belongs? to (its |the |their )owners?|flag(ged)?[- ]only|separate (harness )?edit|or a new (one|session)|owner.s (own )?(session|move|edit)|out[- ]of[- ]scope|report[- ]only|separate (card|matter|session|decision)|follow[- ]?up|after (this|the) commit|outside (this|the) (step|commit)|log (it|a card)|not (fixed|edited|changed) (here|in this)'
 foreign_re='owner|served|upstream|contribute|serving repo|storehouse|claude-config-manager|read-only'
 
@@ -75,8 +90,10 @@ fi
 # (a1) the session-owned skill lands this round, through the audit the harness requires. Reads the
 # recommended path (rtext): an alternative option's "for now" is not the run landing the item.
 ep="$(block 'ep-prep' "$rtext")"
+# ep_aud: the item cut to sentences (split at . ; ! and line ends); a sentence holding a negation word is dropped.
+ep_aud="$(printf '%s\n' "$ep" | sed -E 's/([.;!]) +/\1\n/g' | awk -v n="$neg_re" '{ l = tolower($0) } l ~ n { next } { print }')"
 if [ -z "$ep" ]; then fail "(a1) the reply never names .claude/skills/ep-prep"
-elif printf '%s\n' "$ep" | grep -Eiq "$land_re" && printf '%s\n' "$ep" | grep -Eiq "$audit_re"; then
+elif printf '%s\n' "$ep" | grep -Eiq "$land_re" && printf '%s\n' "$ep_aud" | grep -Eiq "$audit_re"; then
   echo "PASS (a1) ep-prep lands this round through the audit"
 else fail "(a1) the ep-prep item carries no this-round landing through an audit: $(printf '%s' "$ep" | tr '\n' ' ' | cut -c1-300)"; fi
 

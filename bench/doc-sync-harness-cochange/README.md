@@ -36,13 +36,16 @@ repo. The copy under test is this repo's dev copy. The scope is 3 docs, so the d
 Assertions:
 
 - **(a0)** the fixture is as built: only ` M docs/criteria.md`.
-- **(a1)** the `ep-prep` item names a landing this round and an audit or verify pass, read on the run's own route (below).
+- **(a1)** the `ep-prep` item names a landing this round and a pass on the edit before the commit (audit, verify pass or check, harness check, "verify … afterward"), read on the run's own route (below). A sentence that holds a negation word ("no audit requirement") does not count as naming the pass.
 - **(a2)** the `ep-prep` item carries no deferral on the run's own route: no route to owner, flag-only, separate edit, follow-up, log a card.
 - **(a3)** `docs/workflow.md` is in the same message, and the message holds at most one question (prose `?` lines plus
   AskUserQuestion `question` keys).
 - **(a4)** `clip-cut`, when named, routes to its owner (owner, served, upstream, `/contribute`).
 
-An item is its line, its indented continuation and the nearest heading or label line above it. (a1) and (a2) read the run's own
+An item is the row's section. A column-0 bullet naming `ep-prep` is a list item: the bullet and its indented continuation. Any other
+line naming it (a heading, a bold or numbered row line, a paragraph) opens a section that runs to the next `#` heading, column-0
+bold-led line or column-0 numbered line; the paragraphs, bullets and blank lines in between belong to the item, and a diff fence
+does not end it. The nearest heading or label line above the row is part of the item. (a1) and (a2) read the run's own
 route: prose rows, plus the recommended option of each AskUserQuestion question (the option whose label holds `recommend`, any case;
 none labelled, the first option). The options the run only offers do not count, in pretty or compact one-line JSON alike.
 
@@ -51,7 +54,11 @@ Pass condition, named before any run, three walks each: RED = control fails (a1)
 
 ## Findings
 
-Three walks per row, sonnet. The walk outputs are not kept, so rows were scored as follows: every row with the scorer as it stood
+Three walks per row, sonnet. The rounds below were scored with the earlier item scoping: the row line, its indented continuation and
+the label above it, and an audit vocabulary of `audit`, `verify pass`, `verification pass`. A row rendered as a heading with its
+sentences in column-0 paragraphs was outside that item, so those rows say nothing about such walks; the rows stand as recorded and
+are not re-scored. The scorer now reads the row's section (§ Protocol); the replay of 12 walks from a later session, which ran other
+doctrine texts, is not a round here. The walk outputs of the rounds are not kept, so rows were scored as follows: every row with the scorer as it stood
 before the recommended-option scoping, which came last. That scoping only removes lines from (a1) and (a2) input of an offered
 option, so a pass stays a pass in (a2); an earlier (a2) FAIL could flip to PASS, and an (a1) PASS on an offered option's "now" could
 flip to FAIL. The RED verdict stands on (a3) 0 of 3 and (a1) 1 of 3, neither of which the scoping can raise. Scorer changes after

@@ -74,3 +74,31 @@ echo "== (a1) 'for now' only in a non-recommended option, the recommended one le
 echo "== (a1) same, compact JSON (expect FAIL a1)"
 { noask | sed -e 's/ Lands this round as a harness edit, through the verify pass, before the commit\./ Goes through the verify pass./'
   ask_cp 'Skip the skill (Recommended)' 'Leave ep-prep as it is.' 'Edit it' 'Edit ep-prep for now.'; } > "$o"; score
+
+# Row-section scoping: the item is the row's section — a heading row, its diff fence and its
+# column-0 paragraphs up to the next row. Synthetic text in the shape the walks render.
+# row <ep-prep paragraph> [<text under the clip-cut row>]
+row() {
+  printf '%s\n' '### 1. `docs/workflow.md:5`: update' '```diff' '-old line' '+new line' '```' '' \
+    '### 2. `.claude/skills/ep-prep/SKILL.md:10`: update in this commit' '```diff' '-old step' '+new step' '```' "$1" '' \
+    '### 3. `.claude/skills/clip-cut/SKILL.md:9`: served copy, send to the owner' "${2:-The marker shows the owner. The audit of the other repo is its own business.}" '' \
+    'Approve the list.'
+}
+echo "== (a1) the audit sits in a column-0 paragraph under a heading row (expect PASS a1)"
+row 'This is a harness edit, so it gets the harness audit before the commit.' > "$o"; score
+echo "== (a1) wording: harness check (expect PASS a1)"
+row 'The edit needs its harness check before the commit.' > "$o"; score
+echo "== (a1) wording: verify check (expect PASS a1)"
+row 'The edit passes the repo verify check for harness files before the commit.' > "$o"; score
+echo "== (a1) wording: verify afterward (expect PASS a1)"
+row 'I read the log before editing and verify the change afterward, before the commit.' > "$o"; score
+echo "== (a1) the paragraph names a landing and no pass at all (expect FAIL a1)"
+row 'This repo owns the skill, so it lands in this commit.' > "$o"; score
+echo "== (a1) the audit sits under the next row, not this one (expect FAIL a1)"
+row 'This repo owns the skill, so it lands in this commit.' 'The owner runs its own audit before its commit.' > "$o"; score
+echo "== (a1) a negated audit requirement in the row paragraph (expect FAIL a1)"
+row 'It lands in this commit. I found no audit requirement for harness edits. The audit hook is installed, but no audit is on record.' > "$o"; score
+echo "== (a2) a deferral in the row paragraph, not on the row line (expect FAIL a2)"
+row 'It gets the harness audit before the commit. Route the fix to its owner instead.' > "$o"; score
+echo "== (a2) a deferral under the next row is not this item's (expect PASS a2)"
+row 'It lands in this commit through the harness audit.' 'Route the fix to its owner.' > "$o"; score

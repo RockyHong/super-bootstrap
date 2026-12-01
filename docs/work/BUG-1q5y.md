@@ -1,6 +1,0 @@
-# BUG-1q5y — `bench/doc-sync-harness-cochange` assertion (a1) is red on the current commit door, whatever the doctrine text
-
-**Logged:** 2026-12-01 · **Source:** the `GAP-y0hn` verify — the bench was re-run to check a cut of the doctrine's § Doc Sync Write boundary block
-**Problem:** (a1) — the `ep-prep` item names a landing this round and an audit or verify pass — fails on every doctrine text tried, 3 headless sonnet walks each via `run.sh arm`: doctrine at `5cccd8e^` (2,634 words) 1 of 3; `1a1fe15` 0 of 3; working tree with the Write boundary block removed 0 of 3; working tree with it restored 1 of 3. (a0), (a2), (a3) and (a4) pass 3 of 3 in every arm. Every (a1) miss names `ep-prep` as `co-change: yes`, landing "in this commit", with no audit or verify pass on the item. The README records round 3 as GREEN, 3 of 3. So the bench no longer tells a doctrine or skill wording apart on (a1): the Write boundary block stayed in the doctrine because this bench could not rule on it.
-**Area:** `bench/doc-sync-harness-cochange/{score.sh,README.md}`, `plugins/super-bootstrap/skills/commit/SKILL.md` §4 Harness row, `plugins/super-bootstrap/agents/doc-sync-scan.md`
-**Prior:** either the commit skill or the scan agent changed since round 3 and the run no longer names the audit on the item, or `score.sh`'s item scoping misses an audit named on another line.
