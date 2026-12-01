@@ -12,3 +12,7 @@ Inventory of the 11 repos on this device that carry the placed doctrine: consume
 Bound on the re-home, from `docs/decisions.md`: three earlier trims of this file are closed forks with measurements — the Dimension-routing bullet (a path-scoped rule fires on a `docs/**` read, which can come after the write it governs; the trimmed reader failed 3/3), the writer-run-mode tail, and the injector-stall exception. A line moves off the ambient layer only when its carrier loads before the governed action. `PARK-3bpp` holds the rest of § Dispatch and § Sizing behind an ablation bench the user has not approved.
 
 Done in this pass: § Doc Sync no longer restates the commit door's three internal layers or its skip list — the skill body runs them when the door is invoked, so no fire moment moves. 2,634 → 2,470 words. Next: nothing further without a carrier that loads earlier or the `PARK-3bpp` spend; the device-layer `CLAUDE.md` is where the growth sits (hand-over to `claude-config-manager`, drafted 2026-12-01).
+
+## Amendment — 2026-12-01 · BUG-8xne resolve
+
+`BUG-8xne` resolved with the skill-body fix alone (needs-me, session-continue, session-close read unmerged branches). Its doctrine line for an ad-hoc "what work is open" answer was not added: a session that answers from the checkout without invoking a reader skill still sees only that checkout. Any carrier for it is this card's question.

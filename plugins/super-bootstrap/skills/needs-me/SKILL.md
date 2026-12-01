@@ -15,10 +15,11 @@ A recommender, not a board. The full list is the card folder itself; this door a
 Otherwise read, inline:
 
 - each open card (`docs/work/{BUG,DEBT,GAP}-*.md`) at the cold-reader read set (`docs/work/README.md` § Thread contract) — the same read autorun's § Pick runs — the wall's evidence sits in block bodies (a `waiting on {party}` in a Design, a `not before YYYY-MM-DD` later than today in the latest Progress or Design — the card is not yet due, named with its date, never a recommendation —, an approval line, a surface Verdict's `###` sub-heading), never in a heading alone;
+- each card an unmerged local branch touches — a worktree's branch included. `git branch --no-merged HEAD --format='%(refname:short)'` lists the branches; none → skip this read, the checkout's cards are the whole set. Per branch, `git diff --name-status HEAD...{branch} -- docs/work/` names the cards it added (`A`), changed (`M`) or deleted (`D`): read each added or changed card via `git show {branch}:docs/work/{ID}.md` at the same read set and tag it `@{branch}`; a deleted card is resolved on that branch — say so. A card whose thread differs across the checkout and branches shows once per thread, side by side with its tags, never merged into one;
 - `docs/test-queue.md` § Pending entries, `docs/outward/OUT-*.md` origin + latest block, `docs/parked.md` entries — each only when the file exists;
 - `docs/overview.md` Problem / User — the product anchor the ranking leans on.
 
-Root `SESSION-STATE/` holds carry files → print `{N} carries ({M} stale) → /super-bootstrap:session-continue` before the lens question, `({M} stale)` dropped when none. A carry is stale when its load-bearing pointer is gone — the card ID or doc path its **Read first** slot names no longer resolves (a deleted card = resolved), the **stale** row of `/super-bootstrap:session-continue` § 2's sort, alone. Read only that slot per carry and resolve a card ID against the `docs/work/` listing this scan already holds and a doc path by an existence check; the rest of each carry stays unread. The pointer line prints whether or not the lens question runs.
+Root `SESSION-STATE/` holds carry files → print `{N} carries ({M} stale) → /super-bootstrap:session-continue` before the lens question, `({M} stale)` dropped when none. A carry is stale when its load-bearing pointer is gone — the card ID or doc path its **Read first** slot names no longer resolves (a deleted card = resolved), the **stale** row of `/super-bootstrap:session-continue` § 2's sort, alone. Read only that slot per carry and resolve a card ID against the `docs/work/` listing and branch cards this scan already holds and a doc path by an existence check; the rest of each carry stays unread. The pointer line prints whether or not the lens question runs.
 
 Sort every item by the test in `${CLAUDE_PLUGIN_ROOT}/shared/user-wall.md`: **needs you** or **runs without you**. Only the first set goes further.
 
@@ -43,6 +44,6 @@ Reply with an ID and the session is in pickup — framing line + route per the h
 
 ## Rules
 
-- **Read-only.** Never edits, never runs git.
+- **Read-only.** Never edits, never commits; git only for § Scan's branch reads.
 - **Needs-you only.** An item that runs without the user is the count line, never a row — `/super-bootstrap:autorun` owns it.
 - **No board, no footer, no sub-verbs.** Zero rows in the lens → say so and name the next-fullest lens in one line.

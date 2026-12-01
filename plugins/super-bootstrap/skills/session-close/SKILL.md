@@ -59,7 +59,7 @@ Commits land in flow, so this step catches leaks. Inspect for uncommitted sessio
 
 ### 3. Detect — cards + integration + ledger
 
-- **Finished cards — sweep every open card**, not only this session's (`docs/work/{BUG,DEBT,GAP}-*.md`). A card is finished when any of (a)–(d) holds:
+- **Finished cards — sweep every open card**, not only this session's (`docs/work/{BUG,DEBT,GAP}-*.md`); a card an unmerged local branch deleted (`/super-bootstrap:needs-me` § Scan's branch read) is that branch's merge to resolve and takes no resolve row here. A card is finished when any of (a)–(d) holds:
   - (a) its latest Progress reports every step of its latest Plan done;
   - (b) its aim moved — an Amendment or link hands it to a card ID now absent from `docs/work/`, or resolved in this close;
   - (c) main-line commits other than its own card-thread writes (log, amend, Plan, Progress) name its ID (`git log --grep`) — this session's merges included — and the named Plan steps / Problem line together cover every step of the latest Plan, or the whole Problem (a commit also touching code counts);
