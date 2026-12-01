@@ -20,7 +20,6 @@ These lines bind in this repo together with `.claude/rules/harness.md`; a line l
 
 **§ Doc Sync.**
 
-- Layer 2 lanes: [commit `SKILL.md`](plugins/super-bootstrap/skills/commit/SKILL.md).
 - Write boundary: the release-owned manifests here are the plugin manifests. Plugin manifests → `/release`; this takes over the doctrine's "A release-owned manifest" route line.
 - Write boundary, foreign-owned harness — a served copy (provenance classes: `.claude/rules/repo-boundary.md` § Finding lanes; `.claude/guidelines/**` whole: § Ownership by folder), or a file in another repo → flag the drift and route it by that rule's concern-first test: this repo's concern → `/super-bootstrap:log` here, the served copy untouched; the serving repo's → `/contribute`; this takes over the doctrine's "Foreign-owned harness" route line.
 
