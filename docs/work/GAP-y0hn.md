@@ -23,3 +23,10 @@ User ruling at session close, verbatim: 「我要把所有卡片都解完再发 
 Done: § Doc Sync cut (2,634 → 2,464 words), consumer citation inventory, closed-fork bounds (Progress above).
 Next: finish this card before the release. "Only user" changes one bound: all 11 consumer repos are the user's own, so a cited doctrine line may move when the same pass names the consumer `CLAUDE.md` lines to fix. The other bound stands until re-ruled: the three closed forks measured a trim that broke behavior, and `PARK-3bpp` wants a bench for § Dispatch / § Sizing. First step next session: state which remaining lines can leave the ambient layer with a carrier that loads before the governed action, and take the rest to the user as one ruling (cut in place / keep / approve the bench).
 Watch-out: the user rejected bench-per-edit and add-a-layer fixes this session; prefer deletion of text an existing hook or skill body already enforces.
+
+## Progress — 2026-12-01 · second pass
+
+Done: four cuts whose carrier loads before the governed action, 2,464 → 2,317 words — § Doc Sync "Stale candidates" (the commit skill §4 holds it), § Dispatch "Doc-sync" bullet (commit skill §4 warm / cold lanes), the "Subagent commits" sentence the Build bullet already states (the `commit-channel` hook denies the act), and "Card resolution" cut to its trigger line (body: `dimension-discipline` item 5, loaded when the card is read). Cold audit: five findings, all applied or made moot by the restore below.
+Tried and restored: the § Doc Sync Write boundary block. `bench/doc-sync-harness-cochange` is the surface that measured it, and its (a1) is red on every doctrine text (`BUG-1q5y`), so no reading supports the cut.
+Kept after the closure check: the "Doc surface" definition (`docs/terminology.md` names this section as its home) and the § Context Hygiene ledger sentence (`docs/test-queue.md` checks for it).
+Left for the user's ruling: § Dispatch (about 485 words), § Sizing (196) and § Cluster routing fire at a dispatch or at pickup, and no carrier loads earlier. Session's pick: keep them; close this card on that; `PARK-3bpp` stays the route for a bench.
