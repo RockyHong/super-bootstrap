@@ -41,7 +41,7 @@ These lines bind in this repo together with `.claude/rules/harness.md`; a line l
   • Sync direction, two lanes by SSOT side: dogfood project prose ahead (skeleton-mirrored docs, `CLAUDE.md` project sections) → editing it pulls the shipped-skeleton counterpart into the closure (propagate stripped of dogfood-only refs, or state it's dogfood-specific); frozen asset ahead (the workflow doctrine `assets/harness.md` included) → fix the asset, refresh the placed dogfood copy byte-identical — `.claude/rules/harness.md` takes no direct edit. A re-run verifies both.
   • Ownership by folder: `.claude/guidelines/` is the storehouse's tree whole (served, clone-replaced); this repo's own material lives outside it — firing rules in `.claude/rules/`, reference in `docs/`.
 - **`skill-authoring.md`** (native) — fires on `plugins/*/skills/**`
-  • Skill edits route by test surface: behavior-shaping prose → RED first (micro-test floor); mechanical → audit + release checks.
+  • Skill edits route by test surface: behavior-shaping prose → RED only when its effect is in doubt; mechanical → audit + release checks.
 - **`asset-dialects.md`** (native) — fires on `plugins/*/skills/**/*.sh`, `plugins/*/skills/**/*.py`, `plugins/*/hooks/**/*.sh`
   • Shipped shell assets and plugin-owned hook scripts: POSIX bash, portable-awk subset, fork-free inner loops; Python only for a mechanical half that outgrew shell, with a declared degrade path.
 

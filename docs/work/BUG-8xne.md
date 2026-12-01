@@ -34,3 +34,7 @@ Option **B + D's one line**, settled by the gateway's climb against the aligned 
 ## Progress — 2026-12-01
 
 The D line did not ride `BUG-45fb`'s doctrine pass: it is behavior-shaping and its RED needs this card's own fixture (a card whose pass Verdict sits only on an unmerged branch). Next: build B (needs-me, session-continue, session-close) and D together, RED first on that fixture.
+
+## Amendment — 2026-12-01 · user ruling in session
+
+The build needs no RED first: `.claude/rules/skill-authoring.md` now asks a RED only when a wording's effect is in doubt, and the Design here is settled. The D line waits on `GAP-y0hn` — a new ambient doctrine line is the growth that card stops; an open-work answer's branch coverage belongs in the readers' skill bodies (option B), which load at that moment.

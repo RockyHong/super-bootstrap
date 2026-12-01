@@ -236,8 +236,8 @@ doctrine text shaping a card pickup identically from `CLAUDE.md`, the eager rule
 `@path` import, in the main session, a subagent and after compaction. A run of closed
 forks additionally rejects new rule files that duplicate ambient prose absent a failing
 pressure-test, and [`.claude/rules/skill-authoring.md`](../../.claude/rules/skill-authoring.md)
-requires RED-first for behavior-shaping prose. Shipping a rule here would be that rejected
-shape with no failing test behind it.
+asks a RED for behavior-shaping prose whose effect is in doubt. Shipping a rule here would be
+that rejected shape with no failing test behind it.
 
 **Shipped shape.** The ambient-laws line carries four disciplines **the repo declares**, one
 line each, no foreign-harness referent — test-first, verify-before-claiming,
