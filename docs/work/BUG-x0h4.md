@@ -1,0 +1,6 @@
+# BUG-x0h4 — Two shipped awk assets read doc text outside `LC_ALL=C` and may abort silently on an invalid UTF-8 byte
+
+**Logged:** 2026-12-03 · **Source:** build agent report and cold audit for the `doc-links.sh` locale fix (`fd4594e`)
+**Problem:** Two shipped assets run an awk over doc text in the caller's locale: `plugins/super-bootstrap/skills/harness-bootstrap/assets/line-coverage.sh:53` (reads `CLAUDE.md` and `harness.md` through getline) and `plugins/super-bootstrap/skills/log/assets/closed-forks.sh:45` (reads `docs/decisions.md`). `fd4594e` showed that macOS one-true-awk (20200816) in a UTF-8 locale aborts on an invalid byte with `towc: multibyte conversion failure`, and that a piped abort reads as an empty result with exit 0. Both scripts may fail the same silent way, and both break the `LC_ALL=C` line in `.claude/rules/asset-dialects.md` § Portable-awk subset (scope per the agents' reports, unconfirmed).
+**Area:** `plugins/super-bootstrap/skills/harness-bootstrap/assets/line-coverage.sh`, `plugins/super-bootstrap/skills/log/assets/closed-forks.sh`, their tests
+**Prior:** Same cause as `fd4594e`; the fix is likely `LC_ALL=C` on each awk once its text handling is confirmed ASCII-only, plus an invalid-byte test per script.
