@@ -14,7 +14,12 @@ from** — never by what the signal looks like — and each names its own root.
   leaves the mechanism standing returns the same feedback later under
   different words. Stop at the first mechanism that explains the signal and
   that this task can change; a cause past that boundary is recorded as an
-  interim root, not chased here.
+  interim root, not chased here. Feedback aimed at a deliverable in hand — a
+  draft, an email, a doc, a reply — points at a part: that part takes the
+  change and the deliverable is finished, then the trace runs. The repair
+  lands on what the feedback points at, and feedback that points at the whole
+  deliverable (its tone, its structure) makes the whole deliverable its range;
+  the trace changes the mechanism that produced the miss.
 - **Signal from the system — chase the root intention.** An exception in
   front of you is the same kind of symptom: a carve-out already in the code,
   a special case the current state carries, one an agent or a plan merely
