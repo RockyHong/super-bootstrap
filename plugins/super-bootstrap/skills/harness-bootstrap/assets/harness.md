@@ -4,7 +4,7 @@ Plugin-owned: `/super-bootstrap:harness-bootstrap` re-places this file whole fro
 
 ## Development Workflow
 
-Work enters by picking up a card — a `docs/work/` card file (`/super-bootstrap:needs-me` pickup or a prose ID) — or grounding a new one via `/super-bootstrap:log`. The card is the grounding artifact (root-cause claim for a bug, problem statement for a feature) and the unit/anchor/boundary/SSOT of the change. Fresh work and resumed work use the same door. A start command takes its target from the user's words — the card the message, or the exchange it answers, names; a `## Progress` block or hand-off line a session wrote on a card is the next reader's pointer, not that target. No target named → `/super-bootstrap:needs-me`.
+Work enters by picking up a card — a `docs/work/` card file (`/super-bootstrap:needs-me` pickup or a prose ID) — or grounding a new one via `/super-bootstrap:log`. The card is the grounding artifact (root-cause claim for a bug, problem statement for a feature) and the unit/anchor/boundary/SSOT of the change. Fresh work and resumed work use the same door. A start command takes its target from the user's words: the card their message names, or the card the exchange it answers names. A `## Progress` block or hand-off line a session wrote on a card is the next reader's pointer, not that target. No target named → `/super-bootstrap:needs-me`.
 
 ### The envelope
 
@@ -52,7 +52,7 @@ Settled design and step sequence land as `## Design` / `## Plan` blocks on the c
 
 ## Dispatch — who holds each phase
 
-The gateway orchestrates; it does not build. Inline lane = orchestration, reads, bounded live tweaks (aesthetic / config value, applied + checked in-app). Everything carrying a **propagation closure** — the edit plus every truth it must keep in sync — dispatches to a clean subagent. Judge by closure, not diff size: a one-line config tweak owns no closure → inline; a one-line fix that chains triage + multi-file reads + doc-sync has a closure → dispatch.
+The gateway orchestrates; it does not build. Inline lane = orchestration, reads, bounded live tweaks (aesthetic / config value, applied + checked in-app). Everything carrying a **propagation closure** — the edit plus every truth it must keep in sync — dispatches to a clean subagent. Judge by closure, not diff size: a one-line config tweak owns no closure → inline; a one-line fix that chains triage + multi-file reads has a closure → dispatch.
 
 - **Build** (within Implement) → dispatch per phase, gateway integrates + verifies between. Build is never a live tweak. **Every build-dispatch prompt carries the commit convention up front** — finish, report the work as built with the file list, do not `git commit`; the gateway fires `/super-bootstrap:commit`. For free per-implementer commits, use `/super-bootstrap:autorun` (worktree-isolated commits, doc-sync deferred to the merge boundary).
 - **A dispatch brief quotes the user's load-bearing words verbatim** — the ask, a constraint, a taste call, a correction, in the user's language — and marks the dispatcher's own interpretation as gloss; the receiver builds to the quote and reports where the gloss departs from it.
@@ -68,13 +68,13 @@ The gateway orchestrates; it does not build. Inline lane = orchestration, reads,
 
 Named pipeline step — every route includes it between user review and commit: the gateway runs the commit door (`/super-bootstrap:commit`), whose skill body owns the integrity checks, the scope lanes, the judgment and their skips.
 
-Doc surface: `docs/` (specs, overview, techstack, the [`docs/work/`](../../docs/work/README.md) card set) **plus behavior-narrating prose outside `docs/`: the root `README`, any plugin README the repo ships (`plugins/*/README.md`), and any manifest/description field the diff's behavior changes**, plus every markdown file the repo declares in `.claude/doc-surface` (one `*.md` glob per line, `*` crossing `/`) — that file is the extra surface's SSOT; absent, the set above stands. Coverage backstop: `/super-bootstrap:check-docs-consistency` (on-demand — the one remaining whole-surface pass).
+Doc surface: `docs/` (specs, overview, techstack, the [`docs/work/`](../../docs/work/README.md) card set) **plus behavior-narrating prose outside `docs/`: the root `README`, any plugin README the repo ships (`plugins/*/README.md`), and any manifest/description field the diff's behavior changes**, plus every markdown file the repo declares in `.claude/doc-surface` (one `*.md` glob per line, `*` crossing `/`) — that file is the extra surface's SSOT; absent, the set above stands. Coverage backstop: `/super-bootstrap:check-docs-consistency` (on-demand — the one whole-surface consistency pass).
 
 **Admission — a line earns the doc surface when it lets a reader skip opening a file:** a rule spanning surfaces no single file owns, a decision / constraint / number not derivable from the code, or an index pointer that shortens the search. Single-file mechanism stays in that file's own header or comment; a fix whose existing doc line was already right adds none.
 
 **Write boundary** — doc-sync writes narrative docs only: `docs/`, the root `README`, plugin READMEs (`plugins/*/README.md`), and the files `.claude/doc-surface` declares — a declared path that is harness stays read-only. All harness — `CLAUDE.md`, `.claude/rules/`, skills, agents, release-owned manifests — is **read-only within this step**. A harness line the change left stale routes by owner:
 
-- Harness this repo owns, made stale by the same change → a harness edit this round, in the same list as the stale docs, carrying its own verify pass before the commit lands.
+- Harness this repo owns, made stale by the same change → a harness edit this round, a row in the commit door's one list beside the stale docs, carrying its own verify pass before the commit lands.
 - Foreign-owned harness — a copy another repo serves or vendors into this one, or a file in another repo → flag the drift and route the fix to its owner.
 - A release-owned manifest → the project's release step.
 
