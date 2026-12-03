@@ -1736,6 +1736,63 @@ check "grep-scope: GREP_SCOPE_CEILING (got '$gs_script_ceiling') equals SKILL.md
 gs_lc_pin() { grep -qF '| LC_ALL=C awk -v GENERIC="$GENERIC_WORDS" "$GREPSCOPE_TOKEN_AWK"' "$LINKS"; }
 check "grep-scope: GREPSCOPE_TOKEN_AWK runs under LC_ALL=C (its tolower() takes no lead-byte probe)" gs_lc_pin
 
+echo "== doc-links: an invalid UTF-8 byte in doc text never empties a lane =="
+# A char-mode awk in a UTF-8 locale (macOS one-true-awk) aborts on an invalid byte
+# with "towc: multibyte conversion failure"; behind a pipe that read as an empty lane,
+# exit 0 — a silent miss. Run under a UTF-8 locale so the abort can bite where the
+# host awk has one; gawk and mawk never abort, so there these cases pass either way,
+# and the stderr warning — printed only when the slug pass aborts — is checked only
+# where a probe shows the host awk aborts.
+U8="$(locale -a 2>/dev/null | grep -iE '^(en_US|C)\.utf-?8$' | head -n 1)"
+U8="${U8:-${LC_ALL:-${LANG:-C}}}"
+u8_aborts=0
+printf 'a\344\270b\n' | LC_ALL="$U8" awk '{ print tolower($0) }' >/dev/null 2>&1 || u8_aborts=1
+UB="$TMP/u8"
+mkdir -p "$UB/docs" "$UB/src" "$UB/plugins/p/agents"
+printf '# A\n\nSee `widget` here.\n' > "$UB/docs/a.md"
+printf '# B\n\n中文 ok `widget`\n' > "$UB/docs/b.md"
+printf '# C\n\nbad \344\270 byte `widget`\n\nGone: [x](nope.md).\n' > "$UB/docs/c.md"
+printf '# T\n\nbad \344\270 byte\n\n## Target Heading\n' > "$UB/docs/t.md"
+printf '# D\n\nSee [y](t.md#target-heading).\n' > "$UB/docs/d.md"
+printf '# Terms\n\nbad \344\270 byte\n\n**Widget**: a thing.\n_Avoid_: gizmo\n' > "$UB/docs/terminology.md"
+printf '# E\n\nStart.\n' > "$UB/docs/e.md"
+printf '# P\n\nbad \344\270 byte\n\nStale: `agents/alpha.md` (Opus).\n' > "$UB/docs/p.md"
+printf -- '---\ndescription: fixture \344\270 agent\nmodel: sonnet\n---\n' > "$UB/plugins/p/agents/alpha.md"
+echo x > "$UB/src/widget.sh"
+(cd "$UB" && git init -q && git add -A && git -c user.name=t -c user.email=t@t commit -qm base)
+printf 'bad \344\270 byte\nThe gizmo BUG-u8a1 on 2026-11-30.\n' >> "$UB/docs/e.md"
+u8_docs="$(printf 'docs/a.md\ndocs/b.md\ndocs/c.md')"
+got="$(cd "$UB" && echo widget | LC_ALL="$U8" bash "$LINKS" hits - 2>"$TMP/u8.err")"
+check "invalid byte: hits lists every doc naming the term, the bad-byte doc included (got: $got | $(cat "$TMP/u8.err"))" [ "$got" = "$u8_docs" ]
+got="$(cd "$UB" && echo src/widget.sh | LC_ALL="$U8" bash "$LINKS" grep-scope - 2>"$TMP/u8.err")"
+check "invalid byte: grep-scope lists every doc naming the term (got: $got | $(cat "$TMP/u8.err"))" [ "$got" = "$u8_docs" ]
+got="$(cd "$UB" && LC_ALL="$U8" bash "$LINKS" check 2>"$TMP/u8.err")"; rc=$?
+check "invalid byte: check reports the broken link past the bad byte, exit 1 (rc=$rc, got: $got)" \
+  [ "$rc" -eq 1 -a "$got" = "docs/c.md:5: docs/nope.md — path not found" ]
+u8_warn() { grep -qF 'doc-links: docs/t.md: awk failed (invalid multibyte text?)' "$TMP/u8.err"; }
+if [ "$u8_aborts" -eq 1 ]; then
+  check "invalid byte: a slug table derived byte-wise names its file on stderr ($(cat "$TMP/u8.err"))" u8_warn
+else
+  echo "  note: skipped — host awk does not abort on an invalid byte under $U8 (no slug re-run to warn about)"
+fi
+got="$(cd "$UB" && LC_ALL="$U8" bash "$LINKS" anchors docs/t.md +5 2>/dev/null)"
+check "invalid byte: anchors slugs the heading past the bad byte (got: $got)" [ "$got" = "target-heading" ]
+got="$(cd "$UB" && LC_ALL="$U8" bash "$LINKS" terminology 2>&1)"
+check "invalid byte: terminology reads the entry past the bad byte (got: $got)" \
+  [ "$got" = "$(printf 'term\tWidget\navoid\tgizmo\tWidget')" ]
+got="$(cd "$UB" && echo docs/e.md | LC_ALL="$U8" bash "$LINKS" term-uses - 2>&1)"
+check "invalid byte: term-uses reports the candidate past the bad byte (got: $got)" \
+  [ "$got" = "$(printf 'docs/e.md\t5\tavoid\tgizmo\tWidget')" ]
+got="$(cd "$UB" && echo docs/e.md | LC_ALL="$U8" bash "$LINKS" volatile-ids - 2>&1)"
+check "invalid byte: volatile-ids reports the ID past the bad byte (got: $got)" \
+  [ "$got" = "$(printf 'docs/e.md\t5\tBUG-u8a1')" ]
+got="$(cd "$UB" && echo docs/e.md | LC_ALL="$U8" bash "$LINKS" dates - 2>&1)"
+check "invalid byte: dates reports the date past the bad byte (got: $got)" \
+  [ "$got" = "$(printf 'docs/e.md\t5\t2026-11-30')" ]
+got="$(cd "$UB" && LC_ALL="$U8" bash "$LINKS" pins 2>&1)"; rc=$?
+check "invalid byte: pins reports the stale tier past the bad byte, bad-byte agent frontmatter read (rc=$rc, got: $got)" \
+  [ "$rc" -eq 1 -a "$got" = "$(printf 'docs/p.md:5\topus\tsonnet\tplugins/p/agents/alpha.md')" ]
+
 echo "== doc-links: BUG-045 — whole-surface check under a generous wall-clock ceiling =="
 now_ns="$(date +%s%N 2>/dev/null || true)"
 case "$now_ns" in

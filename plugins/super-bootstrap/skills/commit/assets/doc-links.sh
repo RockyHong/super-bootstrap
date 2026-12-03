@@ -340,13 +340,19 @@ SLUG_AWK='
 }
 '
 
-slug_lines() {
-    awk -v NUMBERED=0 "$FENCE_AWK$SLUG_AWK" "$1" 2>/dev/null
-}
-
-# lineno TAB slug per heading, file order.
-slug_lines_numbered() {
-    awk -v NUMBERED=1 "$FENCE_AWK$SLUG_AWK" "$1" 2>/dev/null
+# Slug table for <file>, one slug per heading; <numbered> 1 prefixes each with its
+# lineno TAB, file order. Runs in the caller's locale, unlike every other awk here:
+# char-mode tolower() folds non-ASCII letters the way GitHub does. A char-mode awk
+# that aborts on an invalid multibyte sequence (one-true-awk: "towc: multibyte
+# conversion failure") leaves a truncated table, so a failed pass re-runs the file
+# byte-wise under LC_ALL=C — its non-ASCII letters go unfolded, no heading goes
+# missing — and names the file on stderr; any other awk failure takes the same
+# re-run under the same message. Result in $SLUG_OUT.
+SLUG_OUT=""
+slug_derive() { # slug_derive <file> <numbered>
+    SLUG_OUT="$(awk -v NUMBERED="$2" "$FENCE_AWK$SLUG_AWK" "$1" 2>/dev/null)" && return 0
+    printf 'doc-links: %s: awk failed (invalid multibyte text?); heading slugs derived byte-wise\n' "$1" >&2
+    SLUG_OUT="$(LC_ALL=C awk -v NUMBERED="$2" "$FENCE_AWK$SLUG_AWK" "$1" 2>/dev/null)"
 }
 
 # Slug table for <file>, memoized — many anchored links resolve into the same
@@ -368,7 +374,7 @@ slug_table() {
     if [ "$owner" = "$file" ]; then
         eval "SLUG_TABLE=\"\$SLUGCACHE_$san\""
     else
-        SLUG_TABLE="$(slug_lines "$file")"
+        slug_derive "$file" 0; SLUG_TABLE="$SLUG_OUT"
         eval "SLUGCACHE_$san=\"\$SLUG_TABLE\"; SLUGFILE_$san=\"\$file\""
     fi
 }
@@ -456,6 +462,12 @@ normalize_path() {
     NORM="$out"
 }
 
+# Locale: every awk that reads doc, diff or frontmatter text runs under LC_ALL=C,
+# SLUG_AWK aside (slug_derive). A char-mode awk in a UTF-8 locale aborts on an
+# invalid byte, and behind a pipe that abort reads as an empty lane. Byte mode
+# keeps each lane's meaning: its matches, boundaries and folds are ASCII, and a
+# UTF-8 needle only matches whole characters of UTF-8 text.
+
 # Word-character test — the class that decides where a token starts and ends.
 # One predicate, two readers: `hits` (whole-word and path-shape matching) and `pins`
 # (left word boundary on a tier token). Kept beside the fragments below for the same
@@ -524,7 +536,7 @@ function codespans(s,   code, rest, delim, tail, cpos) {
 
 # Extract inline markdown links from file. Output: lineno TAB raw-target
 extract_links() {
-    awk "$FENCE_AWK"'
+    LC_ALL=C awk "$FENCE_AWK"'
     BEGIN { in_fence = 0; fence_char = ""; fence_len = 0 }
     {
         if (fence_skip($0)) next
@@ -863,7 +875,7 @@ do_hits() {
         files=(/dev/null)
     fi
     DOCLINK_TERMS="$terms" DOCLINK_HUB="$HUB_STEMS" DOCLINK_DEMOTED="$HITS_DEMOTED" \
-        awk -v BYTERM="$HITS_BY_TERM" -v XT="$HITS_STDIN_TERMS" "$ISWORD_AWK$CODESPAN_AWK"'
+        LC_ALL=C awk -v BYTERM="$HITS_BY_TERM" -v XT="$HITS_STDIN_TERMS" "$ISWORD_AWK$CODESPAN_AWK"'
     # Whole-word occurrence of needle in hay.
     function wordin(hay, needle,   p, off, L, pre, post) {
         L = length(needle); off = 0
@@ -1141,7 +1153,7 @@ EOF
 
     HITS_DEMOTED="$demoted"; HITS_STDIN_TERMS=1; HITS_BY_TERM="$GREP_SCOPE_BY_TERM"
     if [ "$GREP_SCOPE_BY_TERM" -eq 1 ]; then
-        printf '%s\n' "$tokens" | do_hits "${hterms[@]}" | DOCLINK_DEMOTED="$demoted" awk -F'\t' '
+        printf '%s\n' "$tokens" | do_hits "${hterms[@]}" | DOCLINK_DEMOTED="$demoted" LC_ALL=C awk -F'\t' '
             BEGIN { m = split(ENVIRON["DOCLINK_DEMOTED"], D, "\n"); for (j = 1; j <= m; j++) if (D[j] != "") d[D[j]] = 1 }
             { print $0 (($1 in d) ? "\tdemoted" : "") }'
     else
@@ -1220,7 +1232,7 @@ BEGIN { in_fence = 0; fence_char = ""; fence_len = 0; in_cmt = 0; cur = "" }
 
 do_terminology() {
     [ -f "$TERM_HOME" ] || return 0
-    awk "$FENCE_AWK$TERMINOLOGY_AWK" "$TERM_HOME"
+    LC_ALL=C awk "$FENCE_AWK$TERMINOLOGY_AWK" "$TERM_HOME"
     return 0
 }
 
@@ -1327,7 +1339,7 @@ $p
         if [ -z "$diff" ] && ! git ls-files --error-unmatch -- "$p" >/dev/null 2>&1; then
             all=1
         fi
-        printf '%s\n' "$diff" | DOCLINK_TERMREG="$reg" awk -v DOC="$p" -v ALL="$all" -v LINKED="$linked" \
+        printf '%s\n' "$diff" | DOCLINK_TERMREG="$reg" LC_ALL=C awk -v DOC="$p" -v ALL="$all" -v LINKED="$linked" \
             "$ISWORD_AWK$FENCE_AWK$HUNK_AWK$TERMUSE_AWK" - "$p"
     done
     return 0
@@ -1432,7 +1444,7 @@ do_provenance() {
         if [ -z "$diff" ] && ! git ls-files --error-unmatch -- "$p" >/dev/null 2>&1; then
             all=1
         fi
-        printf '%s\n' "$diff" | awk -v DOC="$p" -v ALL="$all" -v MD="$md" "$FENCE_AWK$HUNK_AWK$prog" - "$p"
+        printf '%s\n' "$diff" | LC_ALL=C awk -v DOC="$p" -v ALL="$all" -v MD="$md" "$FENCE_AWK$HUNK_AWK$prog" - "$p"
     done
     return 0
 }
@@ -1450,7 +1462,7 @@ do_anchors() {
     local path="$1" tbl r start len end ln slug found first_ln hits
     shift
     [ -f "$path" ] || return 0
-    tbl="$(slug_lines_numbered "$path")"
+    slug_derive "$path" 1; tbl="$SLUG_OUT"
     for r in "$@"; do
         r="${r#+}"
         start="${r%%,*}"
@@ -1515,7 +1527,7 @@ build_model_index() {
                   -type f -name '*.md' -path '*/agents/*' -print 2>/dev/null)
     MODEL_INDEX=""
     [ "${#cand[@]}" -eq 0 ] && return 0
-    MODEL_INDEX="$(awk '
+    MODEL_INDEX="$(LC_ALL=C awk '
         FNR == 1 { fm = ($0 ~ /^---[ \t]*$/) ? 1 : 0; seen = 0; next }
         seen { next }
         fm == 1 {
@@ -1549,7 +1561,7 @@ do_pins() {
         files+=("$f")
     done < <(collect_surface)
     [ "${#files[@]}" -eq 0 ] && return 0
-    DOCLINK_PINS="$MODEL_INDEX" awk "$ISWORD_AWK$FENCE_AWK$CODESPAN_AWK"'
+    DOCLINK_PINS="$MODEL_INDEX" LC_ALL=C awk "$ISWORD_AWK$FENCE_AWK$CODESPAN_AWK"'
     # Closed tier vocabulary. Case-insensitivity is an explicit alternation:
     # tolower() is barred outside the SLUG_AWK lead-byte probe, since a Latin-1
     # ctype rewrites UTF-8 lead bytes.
