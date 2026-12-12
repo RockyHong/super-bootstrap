@@ -11,8 +11,13 @@
 #     last `*`).
 #   - `check` (cwd = repo root): no `.claude/doc-surface` -> no output. Otherwise, per doc
 #     rule present (`.claude/rules/dimension-discipline.md`, `.claude/rules/ssot-doc-link.md`)
-#     and per declared `.md` glob, each translated entry no `paths:` entry covers prints one
+#     and per declared `.md` glob, each translated entry the rule leaves uncovered prints one
 #     line naming the rule, the glob and the entry to add. Writes nothing; exit 0.
+#   - Uncovered: the declaration matches existing `.md` files (find pruning `.git` /
+#     `node_modules`) -> an entry that matches a non-harness file no `paths:` entry
+#     matches; it matches none -> glob against glob, as `paths:` entries.
+#   - Harness (`.claude/**`, `CLAUDE.md`, `AGENTS.md` at any depth) never proposes: real
+#     path on the file path, the text before the first `*` on the glob path.
 #   - Coverage reads `paths:` gitignore-style: `**` crosses `/`, `*` and `?` do not, a
 #     slash-free entry matches at any depth, a leading `/` pins root.
 #
@@ -138,6 +143,60 @@ D="$(fixture onerule)"; rule "$D" ssot-doc-link
 printf 'kinds/*.md\n' > "$D/.claude/doc-surface"
 run "$D" check
 expect "only the placed rule warns" "$(line "$SL" 'kinds/*.md' 'kinds/**/*.md')"
+
+echo "== check: harness declarations never propose =="
+D="$(fixture harnessfile)"; both "$D"
+mkdir -p "$D/.claude/skills/x"; echo '# s' > "$D/.claude/skills/x/SKILL.md"
+printf '.claude/skills/*/SKILL.md\n' > "$D/.claude/doc-surface"
+run "$D" check
+expect "harness glob with a SKILL.md on disk -> no line" ''
+D="$(fixture harnessglob)"; both "$D"
+printf '.claude/agents/*.md\nCLAUDE.md\npkg/AGENTS.md\n' > "$D/.claude/doc-surface"
+run "$D" check
+expect "harness globs with no file on disk -> no line" ''
+
+echo "== check: existing files decide coverage when any match =="
+D="$(fixture bounded)"; both "$D" 'scripts/*/README.md' 'scripts/*/*/README.md'
+mkdir -p "$D/scripts/a/b" "$D/scripts/a/node_modules/x"
+echo '# a' > "$D/scripts/a/README.md"; echo '# b' > "$D/scripts/a/b/README.md"
+echo '# v' > "$D/scripts/a/node_modules/x/README.md"
+printf 'scripts/*/README.md\n' > "$D/.claude/doc-surface"
+run "$D" check
+expect "bounded tail covers every existing file; node_modules pruned -> no line" ''
+D="$(fixture broadmd)"; both "$D"
+mkdir -p "$D/docs" "$D/.claude/skills/x"
+echo '# x' > "$D/docs/x.md"; echo '# s' > "$D/.claude/skills/x/SKILL.md"
+printf '*.md\n' > "$D/.claude/doc-surface"
+run "$D" check
+expect "broad *.md: docs covered, harness .md excluded -> no line" ''
+D="$(fixture fileuncov)"; both "$D"
+mkdir -p "$D/kinds"; echo '# a' > "$D/kinds/a.md"
+printf 'kinds/*.md\n' > "$D/.claude/doc-surface"
+run "$D" check
+expect "uncovered existing file -> translated entry warns" "$(line "$DD" 'kinds/*.md' 'kinds/**/*.md'; echo; line "$SL" 'kinds/*.md' 'kinds/**/*.md')"
+D="$(fixture filemid)"; both "$D"
+mkdir -p "$D/notes"; echo '# a' > "$D/notes/draft-a.md"
+printf 'notes/draft-*.md\n' > "$D/.claude/doc-surface"
+run "$D" check
+expect "only the entry that matches an uncovered file warns" "$(line "$DD" 'notes/draft-*.md' 'notes/draft-*.md'; echo; line "$SL" 'notes/draft-*.md' 'notes/draft-*.md')"
+D="$(fixture harnessonly)"; both "$D"
+mkdir -p "$D/.claude/skills/x" "$D/pkg"
+echo '# s' > "$D/.claude/skills/x/SKILL.md"; echo '# c' > "$D/pkg/CLAUDE.md"
+printf '*.md\n' > "$D/.claude/doc-surface"
+run "$D" check
+expect "broad *.md over harness files only -> no line" ''
+D="$(fixture mixed)"; both "$D"
+mkdir -p "$D/notes" "$D/.claude/skills/x"
+echo '# n' > "$D/notes/n.md"; echo '# s' > "$D/.claude/skills/x/SKILL.md"
+printf '*.md\n' > "$D/.claude/doc-surface"
+run "$D" check
+expect "broad *.md: an uncovered non-harness file warns beside a harness one" "$(line "$DD" '*.md' '**/*.md'; echo; line "$SL" '*.md' '**/*.md')"
+D="$(fixture gitprune)"; both "$D"
+mkdir -p "$D/.git" "$D/docs"
+echo '# g' > "$D/.git/x.md"; echo '# x' > "$D/docs/x.md"
+printf '*.md\n' > "$D/.claude/doc-surface"
+run "$D" check
+expect ".git pruned: only the covered docs file counts -> no line" ''
 
 echo "== bad arguments =="
 run "$TMP" bogus
