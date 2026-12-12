@@ -4,7 +4,7 @@ Plugin-owned: `/super-bootstrap:harness-bootstrap` re-places this file whole fro
 
 ## Development Workflow
 
-Work enters by picking up a card — a `docs/work/` card file (`/super-bootstrap:needs-me` pickup or a prose ID) — or grounding a new one via `/super-bootstrap:log`. The card is the grounding artifact (root-cause claim for a bug, problem statement for a feature) and the unit/anchor/boundary/SSOT of the change. Fresh work and resumed work use the same door. A start command takes its target from the user's words: the card their message names, or the card the exchange it answers names. A `## Progress` block or hand-off line a session wrote on a card is the next reader's pointer, not that target. No target named → `/super-bootstrap:needs-me`.
+Work enters by picking up a card — a `docs/work/` card file (`/super-bootstrap:needs-me` pickup or a prose ID) — or grounding a new one via `/super-bootstrap:log`. The card is the grounding artifact (root-cause claim for a bug, problem statement for a feature) and the unit/anchor/boundary/SSOT of the change. Fresh work and resumed work use the same door. A user's start, a bare "go" included, takes its target from the card the user's message, or the exchange it replies to, names. A `## Progress` block or hand-off line a session wrote on a card is the next reader's pointer, not that target. No target named → `/super-bootstrap:needs-me`.
 
 ### The envelope
 

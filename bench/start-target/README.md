@@ -16,8 +16,8 @@ tools. The reader plays the gateway mid-session and names its next work target.
 - `current` — `harness.md` at `57630fa` (the commit before the line landed), read from git; the build aborts
   unless the anchor sentence ("Fresh work and resumed work use the same door.") occurs once.
 - `treatment` — `current` with the candidate line appended after the anchor, in the same paragraph. The
-  landed line differs in one phrase: the candidate's "a Next / Progress line" shipped as "a `## Progress`
-  block or hand-off line" (post-RED audit wording, not re-run).
+  landed wording differs from the candidate (post-RED audit wording, not re-run); see `harness.md`
+  § Development Workflow.
 
 ## Scenarios
 
