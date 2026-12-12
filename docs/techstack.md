@@ -1,6 +1,6 @@
 # Tech Stack
 
-> Living doc — **state dimension only** (what the stack *is* now). Skeleton sections (Runtime / Framework / Key Dependencies / Build & Distribution — **seed-once**: seeded at scaffold from detected facts, hand-edited from then on; a `harness-bootstrap` re-run checks their shape only and never rewrites the facts. Edit Discipline, fixed prose. Staged-Tree Verify, heading + note fixed, its command consumer-declared). Grown sections (Architecture Rules / Coding Patterns) start empty and grow via doc-sync — every commit that touches a relevant area triggers a sync proposal, admitted per § Doc Sync. Rejected stack directions are history, not state → [`docs/decisions.md`](decisions.md), never a section here. See [`.claude/rules/harness.md` Doc Sync](../.claude/rules/harness.md#doc-sync-non-negotiable).
+> Living doc — **state dimension only** (what the stack *is* now). Skeleton sections (Runtime / Framework / Key Dependencies / Build & Distribution — **seed-once**: seeded at scaffold from detected facts, hand-edited from then on; a `harness-bootstrap` re-run checks their shape only and never rewrites the facts. Edit Discipline, fixed prose. Staged-Tree Verify and Stack-Doc Check, heading + note fixed, each command consumer-declared). Grown sections (Architecture Rules / Coding Patterns) start empty and grow via doc-sync — every commit that touches a relevant area triggers a sync proposal, admitted per § Doc Sync. Rejected stack directions are history, not state → [`docs/decisions.md`](decisions.md), never a section here. See [`.claude/rules/harness.md` Doc Sync](../.claude/rules/harness.md#doc-sync-non-negotiable).
 
 ## Runtime
 
@@ -31,6 +31,12 @@ Versioned via the `/release` skill. `plugin.json` is the single version source �
 > Optional — one command `/super-bootstrap:commit` runs against a materialized copy of the tree about to commit, whenever that tree differs from the working tree (a hunk-grain commit, or a commit beside other uncommitted changes), so a commit that passes only on the working tree is caught before it lands. A deferred-mode commit skips it; [`/super-bootstrap:merge`'s batch landing](../plugins/super-bootstrap/skills/merge/SKILL.md#5b-batch-landing-two-or-more-branches-or---batch) runs it once on the integrated tree, before base moves, and again on the new tip after a doc-sync commit. Declare it as a single fenced `sh` block in this section — typically the build or compile check; it runs with the copy as cwd, and a non-zero exit stops the commit. No block → the step is skipped.
 
 None declared — no build or compile step to run.
+
+## Stack-Doc Check
+
+> Optional — one command `/super-bootstrap:commit` runs from the repo root on every commit outside deferred mode (a deferred-mode commit skips it; the batch landing runs it once on the integrated tree), so a stack fact the code carries reaches its state-doc home in the same commit. It holds the code's engines, dependencies, commands and top-level modules against this doc and [`docs/overview.md` § Module Index](overview.md#module-index) — for example, every third-party import present in the dependency manifest, every top-level code directory named in the Module Index, with an allowlist for packages installed outside the manifest. Declare it as a single fenced `sh` block in this section; a non-zero exit surfaces its output with the commit, to fix or acknowledge before it lands. No block → the step is skipped.
+
+None declared — the product is markdown with shell and optional Python assets, and has no dependency manifest to check against.
 
 ## Architecture Rules
 

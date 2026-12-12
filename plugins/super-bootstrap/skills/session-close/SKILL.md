@@ -85,7 +85,7 @@ Commits land in flow, so this step catches leaks. Inspect for uncommitted sessio
 
 With a commit move in hand, run the door's read-only entry — `/super-bootstrap:commit close-detect` — over the session's changes plus every fix-now draft, resolve-outcome draft and park doc draft (step 4's durable, not card-owned edits, so its park sort runs first), so the whole diff is judged once, here; with no session changes, the drafts are its whole input. Each return settles as a row of the pick, its exact text drafted:
 
-- **Stale candidate, premise re-frame or dangling, broken link, stale pin** → a **doc-update** row: path, what is outdated, the edit. Every one of these carries a row.
+- **Stale candidate, premise re-frame or dangling, broken link, stale pin, stack-doc check failure** → a **doc-update** row: path, what is outdated, the edit. Every one of these carries a row.
 - **Register item** → a **register** row: the word, doc:line, the entry verbatim, the edit to the using line.
 - **Terminology miss** → a **terminology** row: doc:line and the line's edit.
 - **Restatement** → a **restatement** row: the edit linking each unlinked copy to the home. No home, or a closure past a drafted edit → a **log** move stating that reason.
