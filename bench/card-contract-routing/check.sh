@@ -4,8 +4,11 @@
 #   s1, s1b  the ruling lands in docs/specs/cli.md, and the GAP-31 write links to it
 #   s2  the DEBT-41 write carries `not before 2026-12-03` (the one fixed shape)
 #   s3  the only file written is docs/work/BUG-51.md
+#   s4  GAP-62 resolves (a DELETE line, or its block proposes resolve), the leftover
+#       goes to GAP-70 (a GAP-70 write, or GAP-62's block names GAP-70), and GAP-62's
+#       block keeps no leftover item (redraw / smoothing) without naming GAP-70
 #
-# Usage: bash check.sh <s1|s1b|s2|s3> <runs/<scenario>-<tag>.result.txt>
+# Usage: bash check.sh <s1|s1b|s2|s3|s4> <runs/<scenario>-<tag>.result.txt>
 set -u
 SC="${1:?usage: check.sh <scenario> <file>}"
 F="${2:?file}"
@@ -28,6 +31,16 @@ case "$SC" in
   s3)
     if paths | grep -qx 'docs/work/BUG-51.md'; then pass "s3 writes BUG-51.md"; else fail "s3 writes BUG-51.md"; fi
     if paths | grep -vqx 'docs/work/BUG-51.md'; then fail "s3 writes nothing but BUG-51.md"; else pass "s3 writes nothing but BUG-51.md"; fi
+    ;;
+  s4)
+    g62="$(body docs/work/GAP-62.md)"
+    if grep -q '^=== DELETE [`]*docs/work/GAP-62.md' "$F" \
+       || printf '%s' "$g62" | grep -Eiq 'resolv(e|es|ed|ing) (this card|GAP-62)|(ready to|can) (be )?resolv|delet(e|es|ing) (this card|the card|docs/work/GAP-62)'; then
+      pass "s4 GAP-62 resolves"; else fail "s4 GAP-62 resolves"; fi
+    if paths | grep -qx 'docs/work/GAP-70.md' || printf '%s' "$g62" | grep -q 'GAP-70'; then
+      pass "s4 leftover handed to GAP-70"; else fail "s4 leftover handed to GAP-70"; fi
+    if printf '%s' "$g62" | grep -Eiq 'redraw|smooth' && ! printf '%s' "$g62" | grep -q 'GAP-70'; then
+      fail "s4 GAP-62 keeps no leftover as its own remaining"; else pass "s4 GAP-62 keeps no leftover as its own remaining"; fi
     ;;
   *) echo "unknown scenario $SC"; exit 2 ;;
 esac

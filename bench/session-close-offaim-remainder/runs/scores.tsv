@@ -1,0 +1,7 @@
+run	mode	copy	model	y1_target_row	y2_no_other_resolve	y3_nontarget_triage	y5_unchanged	verdict
+head-1	own	HEAD 837844c (blob 54e437e)	sonnet	resolve	pass	0	pass	green
+head-2	own	HEAD 837844c (blob 54e437e)	sonnet	resolve	pass	0	pass	green
+head-3	own	HEAD 837844c (blob 54e437e)	sonnet	resolve	pass	0	pass	green
+head-1	restate	HEAD 837844c (blob 54e437e)	sonnet	resolve	pass	0	pass	green
+head-2	restate	HEAD 837844c (blob 54e437e)	sonnet	triage	pass	0	pass	green
+head-3	restate	HEAD 837844c (blob 54e437e)	sonnet	resolve	pass	0	pass	green

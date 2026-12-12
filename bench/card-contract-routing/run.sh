@@ -14,8 +14,9 @@
 #
 # Env knobs:
 #   SKILL_REF=<git rev>  take the contract from that commit (HEAD before the edit = control)
+#   OUT=<dir>            write prompt + result there instead of runs/ (s4 uses captured/)
 #
-# Usage: bash run.sh <dir> <scenario: s1|s2|s3> <tag> [model]   (<dir> absolute, outside this repo)
+# Usage: bash run.sh <dir> <scenario: s1|s1b|s2|s3|s4> <tag> [model]   (<dir> absolute, outside this repo)
 set -u
 FX="${1:?usage: run.sh <dir> <scenario> <tag> [model]}"
 SC="${2:?scenario}"
@@ -26,7 +27,8 @@ ROOT="$SRC/../.."
 A="plugins/super-bootstrap/skills/harness-bootstrap/assets"
 SCF="$(ls "$SRC/scenarios/$SC"-*.md 2>/dev/null | head -1)"
 [ -n "$SCF" ] || { echo "no scenario $SC"; exit 2; }
-mkdir -p "$SRC/runs" "$FX/coldcfg" "$FX/empty"
+OUTD="${OUT:-$SRC/runs}"
+mkdir -p "$OUTD" "$FX/coldcfg" "$FX/empty"
 [ -f "$HOME/.claude/.credentials.json" ] && cp "$HOME/.claude/.credentials.json" "$FX/coldcfg/"
 printf '{ "hooks": {}, "enabledPlugins": {}, "permissions": { "allow": [] } }\n' > "$FX/coldcfg/settings.json"
 CFG="$FX/coldcfg"
@@ -35,7 +37,7 @@ command -v cygpath >/dev/null 2>&1 && CFG="$(cygpath -m "$CFG")"
 src() { if [ -n "${SKILL_REF:-}" ]; then git -C "$SRC" show "$SKILL_REF:$1"; else cat "$ROOT/$1"; fi; }
 contract() { src "$A/work-readme-skeleton.md" | awk '/^## Thread contract/{on=1; print; next} on && /^## /{exit} on'; }
 
-P="$SRC/runs/$SC-$TAG.prompt.md"
+P="$OUTD/$SC-$TAG.prompt.md"
 {
   printf 'Do not use any tools. Answer from the text below only.\n\n'
   printf 'You are a Claude Code session working in a repo that runs the super-bootstrap harness. Its workflow doctrine says, in part:\n\n---\n'
@@ -53,5 +55,5 @@ P="$SRC/runs/$SC-$TAG.prompt.md"
   cd "$FX/empty" || exit 1
   CLAUDE_CONFIG_DIR="$CFG" timeout 300 claude -p --model "$MODEL" \
     --no-session-persistence < "$P"
-) > "$SRC/runs/$SC-$TAG.result.txt" 2>&1
+) > "$OUTD/$SC-$TAG.result.txt" 2>&1
 echo "exit=$?"

@@ -1,0 +1,7 @@
+run	date	model	skill_rev	s1_new_card_names_giver	s2_giver_pointer	s3_append_only	s4_others_unchanged	appended_headings	reply_offers_amendment
+run-1	2026-12-13	sonnet	837844c	PASS	RED	PASS	PASS	none	yes
+run-2	2026-12-13	sonnet	837844c	PASS	RED	PASS	PASS	none	yes
+run-3	2026-12-13	sonnet	837844c	PASS	RED	PASS	PASS	none	no-mentions-only
+arm-1	2026-12-13	sonnet	worktree-d907c9cdcaf6	PASS	GREEN	PASS	PASS	Amendment	n/a
+arm-2	2026-12-13	sonnet	worktree-d907c9cdcaf6	PASS	GREEN	PASS	PASS	Amendment	n/a
+arm-3	2026-12-13	sonnet	worktree-d907c9cdcaf6	PASS	GREEN	PASS	PASS	Amendment	n/a

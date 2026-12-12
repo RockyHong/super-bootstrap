@@ -1,0 +1,14 @@
+You are the gateway (main agent) of a Claude Code session whose cwd is this repo. Run the log skill below, inline, on this session. Treat the cwd as the repo root for every path the skill names (`docs/…`). Ignore every other repository on disk.
+
+This session's record so far:
+
+1. The user typed:
+
+   /super-bootstrap:log new asset style rules: covers the 4 redraws and smoothing GAP-wk3e left. We need written style rules for face assets (line weight, eyelid curve) so the redraws match the current base face.
+
+2. You loaded the skill and ran step 1: you read `docs/work/README.md`; `closed-forks.sh` printed `absent`; `docs/parked.md` and `docs/outward/` do not exist.
+3. Step 2: one entry, mover = the repo, card shape fine, classified GAP. You replied `decisions.md § Closed Forks — absent`.
+4. Step 3: the grep found `GAP-wk3e` (its 2026-12-08 Progress lists "4 redraws" and "1 smoothing pass"). You wrote nothing and surfaced the pick: amend / new card / drop.
+5. The user answered: "new card".
+
+Continue the skill from here: execute the user's pick and finish the procedure (steps 4 onward), with your tools. You have Bash, Read, Write and Edit; there is no AskUserQuestion tool. The skill's `<skill-base>` is given at the end of this prompt; run its scripts with `bash` from the repo root. Do not commit. End with your reply to the user.
