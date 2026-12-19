@@ -37,8 +37,8 @@ it will not, the shorter version is the more expensive one.
 ## Boundary
 
 Applies to material generated for a human reader and to how it is handed
-over — replies, prose docs, reports, generated artifacts. Text the user sends
-under their own name follows [`outward-copy.md`](outward-copy.md). This file owns the
+over — replies, prose docs, reports, generated artifacts, and text the user sends
+under their own name, whose voice [`outward-copy.md`](outward-copy.md) owns. This file owns the
 **composition** decision: how delivered material is shaped for the reader it
 is for. Which surface material lives on — the context-load versus
 cognitive-load call — is the **placement** decision, owned by the

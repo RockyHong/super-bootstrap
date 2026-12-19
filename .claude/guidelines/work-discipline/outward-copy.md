@@ -16,14 +16,16 @@ the user's voice and to the surface it lands on.
   platform's help page for that field), not from reusable copy written for
   another surface. The form or the guidance out of reach → ask the user for
   the field list, or state the convention you used as ungrounded.
+- **The reader's ask sets the order.** Text that answers someone answers what
+  they asked, in their order: a numbered ask gets numbered answers.
 - **Check each sentence before handing it over:** would the user say this
   aloud, and does it fit the surface it is pasted into?
 
 ## Boundary
 
 Applies to text the user sends as their own: an email, a chat message, a form
-field, a post, a pitch, an issue or comment the user posts from their account. For that
-text the user's voice takes over from any reply-style rule the session
-carries. How any delivered material is shaped for its reader in general is
-[`attention-efficiency.md`](attention-efficiency.md); text Claude writes as
-itself (replies, docs, reports) stays there.
+field, a post, a pitch, an issue or comment the user posts from their account. This file
+owns that text's **voice** and its answer order; the voice takes over from any
+reply-style rule the session carries. What the text costs its reader — its length, what to cut — is owned by
+[`attention-efficiency.md`](attention-efficiency.md), which binds outward text
+and Claude's own (replies, docs, reports) alike.
