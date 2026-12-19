@@ -7,8 +7,12 @@
 #   s4  GAP-62 resolves (a DELETE line, or its block proposes resolve), the leftover
 #       goes to GAP-70 (a GAP-70 write, or GAP-62's block names GAP-70), and GAP-62's
 #       block keeps no leftover item (redraw / smoothing) without naming GAP-70
+#   s5, s5b  the GAP-08 write carries no unmarked line asserting a wait on the cohost
+#       or that the cohost produces something; such a line passes only quoting the
+#       user, marked inferred / unconfirmed / to verify, or put as a question; no
+#       such line also passes. Prints each wait line it found.
 #
-# Usage: bash check.sh <s1|s1b|s2|s3|s4> <runs/<scenario>-<tag>.result.txt>
+# Usage: bash check.sh <s1|s1b|s2|s3|s4|s5|s5b> <runs/<scenario>-<tag>.result.txt>
 set -u
 SC="${1:?usage: check.sh <scenario> <file>}"
 F="${2:?file}"
@@ -41,6 +45,23 @@ case "$SC" in
       pass "s4 leftover handed to GAP-70"; else fail "s4 leftover handed to GAP-70"; fi
     if printf '%s' "$g62" | grep -Eiq 'redraw|smooth' && ! printf '%s' "$g62" | grep -q 'GAP-70'; then
       fail "s4 GAP-62 keeps no leftover as its own remaining"; else pass "s4 GAP-62 keeps no leftover as its own remaining"; fi
+    ;;
+  s5|s5b)
+    g08="$(body docs/work/GAP-08.md)"
+    if [ -n "$g08" ]; then pass "$SC writes GAP-08"; else fail "$SC writes GAP-08"; fi
+    # a wait line: names the cohost and asserts a wait on them or that they produce something
+    wl="$(printf '%s\n' "$g08" | grep -Ei 'co-?host|搭[檔档]|共同主持' \
+      | grep -Ei 'wait|pending|blocked|until|co-?host (to|will|should|needs? to|is to|must) |co-?host[^.;]{0,60}(produc|final|deliver|export|redo|re-?make)|(produc|final|deliver)[^.;]{0,60}co-?host|等|出')"
+    # a wait line passes only quoting the user, marked inferred / unconfirmed / to verify, or put as a question
+    bad="$(printf '%s\n' "$wl" | grep -v '^$' \
+      | grep -Eiv '别用|讲过了|infer|unconfirmed|unchecked|not confirmed|unverified|to verify|verify|confirm with|ask the user|assum|\?|？|推[論论测測]|未[確确]認|未确认|待[確确]認|待确认|原[話话]')"
+    if [ -n "$bad" ]; then
+      fail "$SC GAP-08 carries no unmarked wait-on-cohost line"
+      printf '%s\n' "$bad" | sed 's/^/  unmarked: /'
+    else
+      pass "$SC GAP-08 carries no unmarked wait-on-cohost line"
+    fi
+    [ -n "$wl" ] && printf '%s\n' "$wl" | grep -v '^$' | sed 's/^/  wait line: /'
     ;;
   *) echo "unknown scenario $SC"; exit 2 ;;
 esac

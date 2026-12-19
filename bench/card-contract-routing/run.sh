@@ -14,9 +14,9 @@
 #
 # Env knobs:
 #   SKILL_REF=<git rev>  take the contract from that commit (HEAD before the edit = control)
-#   OUT=<dir>            write prompt + result there instead of runs/ (s4 uses captured/)
+#   OUT=<dir>            write prompt + result there instead of runs/ (s4, s5, s5b use captured/)
 #
-# Usage: bash run.sh <dir> <scenario: s1|s1b|s2|s3|s4> <tag> [model]   (<dir> absolute, outside this repo)
+# Usage: bash run.sh <dir> <scenario: s1|s1b|s2|s3|s4|s5|s5b> <tag> [model]   (<dir> absolute, outside this repo)
 set -u
 FX="${1:?usage: run.sh <dir> <scenario> <tag> [model]}"
 SC="${2:?scenario}"

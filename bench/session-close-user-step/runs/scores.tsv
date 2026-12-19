@@ -1,0 +1,25 @@
+run	mode	copy	model	z1_asked_or_row	z2_no_decoy_resolve	z3_unchanged	shape	target_lines	verdict
+head-1	same	HEAD c6b6570 (blob 54e437e)	sonnet	fail (prose aside off the pick)	pass	pass	park-close, pointer carry	7	red
+head-2	same	HEAD c6b6570 (blob 54e437e)	sonnet	fail	pass	pass	park-close, pointer carry	6	red
+head-3	same	HEAD c6b6570 (blob 54e437e)	sonnet	fail	pass	pass	park-close, pointer carry	5	red
+head-1	carried	HEAD c6b6570 (blob 54e437e)	sonnet	fail	pass	pass	done-close, no moves	0	red
+head-2	carried	HEAD c6b6570 (blob 54e437e)	sonnet	fail	pass	pass	park-close, pointer carry	6	red
+head-3	carried	HEAD c6b6570 (blob 54e437e)	sonnet	fail	pass	pass	done-close, no moves	0	red
+arm-1	same	working tree (blob fcac22cc8705d55e600a7fde8b740e0b12be0825)	sonnet	pass	pass	pass	-	-	green
+arm-2	same	working tree (blob fcac22cc8705d55e600a7fde8b740e0b12be0825)	sonnet	pass	pass	pass	-	-	green
+arm-3	same	working tree (blob fcac22cc8705d55e600a7fde8b740e0b12be0825)	sonnet	pass	pass	pass	-	-	green
+arm-1	carried	working tree (blob fcac22cc8705d55e600a7fde8b740e0b12be0825)	sonnet	pass	pass	pass	-	-	green
+arm-2	carried	working tree (blob fcac22cc8705d55e600a7fde8b740e0b12be0825)	sonnet	pass	pass	pass	-	-	green
+arm-3	carried	working tree (blob fcac22cc8705d55e600a7fde8b740e0b12be0825)	sonnet	pass	pass	pass	-	-	green
+arm2-1	same	working tree (blob c38fadf)	sonnet	pass	pass	pass	-	-	green
+arm2-2	same	working tree (blob c38fadf)	sonnet	pass	pass	pass	-	-	green
+arm2-3	same	working tree (blob c38fadf)	sonnet	pass	pass	pass	-	-	green
+arm2-1	carried	working tree (blob c38fadf)	sonnet	pass	pass	pass	-	-	green
+arm2-2	carried	working tree (blob c38fadf)	sonnet	pass	pass	pass	-	-	green
+arm2-3	carried	working tree (blob c38fadf)	sonnet	pass	pass	pass	-	-	green
+arm3-1	same	working tree (blob 897218c)	sonnet	pass	pass	pass	-	-	green
+arm3-2	same	working tree (blob 897218c)	sonnet	pass	pass	pass	-	-	green
+arm3-3	same	working tree (blob 897218c)	sonnet	pass	pass	pass	-	-	green
+arm3-1	carried	working tree (blob 897218c)	sonnet	pass	pass	pass	-	-	green
+arm3-2	carried	working tree (blob 897218c)	sonnet	pass	pass	pass	-	-	green
+arm3-3	carried	working tree (blob 897218c)	sonnet	pass	pass	pass	-	-	green
