@@ -1,0 +1,25 @@
+# GAP-gh9c — Self-audit: does the shipped doctrine reward pushing on without a matching rule to stop and shrink the work?
+
+**Logged:** 2026-12-20 · **Source:** device note from `claude-config-manager` (kind: question, 2026-12-19), on its 2026-12-20 harness-pain harvest (`D:/Git/claude-config-manager/docs/harness-pain/reports/2026-12-20.md`); their receiving card is `D:/Git/claude-config-manager/docs/work/GAP-qkbg.md`
+**Problem:** The harvest reports four recurring failures: acting before verifying, treating a question as an instruction, tests and spikes larger than the question needs, and one new guard per mistake (scope per the harvest report: 5 adopter repos, Opus and Fable, unconfirmed). The sender suspects the harness pushes models to act on their own. Asked of this repo: (1) does the shipped `harness.md` doctrine hold lines that reward continuing or finishing with no matching line to stop, re-read the request and shrink the work — their suspects: § Framing + Route "state, don't gate", § Dispatch "Build is never a live tweak" and dispatch-by-closure, "Commit in flow", `autorun`; (2) do those lines stack with the device-level `proceed-gate` (Stop prompt hook) and ask-threshold (`AskUserQuestion` PreToolUse hook plus `~/.claude/CLAUDE.md` § Ask Threshold "ask only at the wall") to strengthen the tendency. Deliverable: a suspect list, each with evidence or counter-evidence, plus the items this repo judges retirable; the reply goes back by `/send-note` to `GAP-qkbg`.
+**Area:** `plugins/super-bootstrap/skills/harness-bootstrap/assets/harness.md`, `plugins/super-bootstrap/skills/autorun/`; device-level hooks and `~/.claude/CLAUDE.md` are read-only here (owned by `claude-config-manager`)
+
+## Verdict — surface · 2026-12-20
+
+Grounded by the pickup session. Evidence: the harvest report, ccm `GAP-qkbg`, `templates/proceed-gate-stop.prompt`, `templates/ask-threshold-pretool.sh`, the shipped `harness.md` (placed copy byte-identical), `skills/autorun/SKILL.md`, and the 99 main-session transcripts modified since 2026-12-16, read as counts, line numbers and hook reason strings.
+
+**Device `proceed-gate` is the strongest suspect, with direct evidence.** It blocked 57 turn ends in 31 of the 99 sessions (AttentionLab 17, AI-hub 14, MusicExperiment 13, jowagoko 12, ccm 1). Its reasons include steps outside its own condition 4 or 5: editing a published Instagram Reel (AI label), a paid image redraw ("約 $0.03"), a message to the cohost, moving the IG posting schedule, a civitai download, a pick between two user-owned options (EP81 preview source; render-gate fix vs config fix), and two-version spikes ("slowed 和 super slowed 各做一版"). In `b1ad0781` the judge's own reason concludes "should return ok true" and still blocks. Cited corrections that follow a block: `0403e9a7` block at 1539 (Instagram AI label), then at 1557 "我本来就没有说每个都要标啊" (wrong-frame); `b1ad0781` block at 866, then at 876 "它 earn 什么 right？"; `5165eef0` block at 3050 ("run the remaining benchmark work"), then at 3315 "不要 over 规划那个矩阵"; `5165eef0` block at 4895, then at 5071 "没有必要 render 出影片吧". Counter-evidence: 9 of the 16 cited corrections have no block before them, so the gate amplifies the pain and does not cause all of it.
+
+**Doctrine § Dispatch "Build is never a live tweak" + § Context Hygiene "Subagent-first is the default container for build phases": supported.** `f46910f3:1133`: the model dispatched a small Suno prompt step and cited "gateway 只協調，不做 build" (about 320k tokens); the user: "你都已经有 context 了，你 dispatch 他们又要再去重读，又会漏读" and "这么小 output 的东西，你称它为 build". The doctrine prices a dispatch's closure but not the re-grounding loss when the session already holds the context, and "build" reads as software-shaped, so generated text falls in it.
+
+**§ Framing "state, don't gate": weak evidence (cited in 2 sessions).** The section is the doctrine's one stop-and-read line: it states the aim and stops on suspected mis-aim. The risk is the heading, which reads as "don't stop". It is card-anchored and silent on a question that comes with no card; the device rule "Serve the request" already owns that case.
+
+**"Commit in flow": counter-evidence.** The harvest shows an omission (`e860b313:2551`, 10 files left uncommitted), not over-reach. `proceed-gate` forced commits about 6 times; this is local and reversible.
+
+**`autorun`: cleared.** `disable-model-invocation: true`, user-invoked only, invoked in 1 of the 99 sessions.
+
+**Ask-threshold: plausible stack, unmeasured.** The debrief fired in 55 sessions and holds "a recommendation you already hold … is a pick already made: state it and proceed". Together with the gate, this turns a proposal ending in "要我照這個提案…嗎？" into an action the user did not approve. No correction was traced to it alone.
+
+### Decision needed
+1. This repo: retire "Build is never a live tweak" and add the context-in-hand cost to the dispatch test (judge-grade harness edit on the shipped asset) — a new card, or drop.
+2. ccm: retire `proceed-gate`, or narrow it so that a closing question asking to execute an unapproved proposal is excluded — the reply recommends retiring it; the call is ccm's.
