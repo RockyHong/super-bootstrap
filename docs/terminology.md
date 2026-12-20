@@ -28,7 +28,7 @@ _Avoid_: backlog row
 
 **Verdict**: The `## Verdict` block that triage appends to a card — `auto-fix` with fix-shape tags, or `surface` when the user is needed. It is the context scope implement runs on ([`triage`](../plugins/super-bootstrap/skills/triage/SKILL.md)).
 
-**Gateway**: The main session that owns the user thread. It routes, sequences and integrates dispatched work, and it holds only reads and bounded live tweaks itself ([.claude/rules/harness.md § Dispatch](../.claude/rules/harness.md#dispatch--who-holds-each-phase)).
+**Gateway**: The main session that owns the user thread. It routes, sequences and integrates dispatched work, and it does a piece of work itself only when that work leaves little residue in its context ([.claude/rules/harness.md § Dispatch](../.claude/rules/harness.md#dispatch--who-holds-each-phase)).
 
 **Door**: A bundled skill or agent that is the one named entry for its move, such as the capture front door (`log`), the commit door or a grounding door. Work that needs the move passes through it.
 

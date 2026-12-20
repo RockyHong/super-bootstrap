@@ -46,7 +46,7 @@ None declared — the product is markdown with shell and optional Python assets,
 - **Frozen-asset versioning** — shipped assets are placed by mechanical copy/merge at release time and never regenerated, eliminating inter-repo drift. → [`ensure-infra.md`](../plugins/super-bootstrap/skills/autorun/assets/ensure-infra.md)
 - **Plugin-owned hook lane** — a hook whose input is the installed plugin itself (`plugins/super-bootstrap/hooks/`, commands anchored on `${CLAUDE_PLUGIN_ROOT}`) runs from the plugin tree and updates with it; never placed, so it carries no receipt row and no drift check. → [`overview.md` § Key Boundaries](overview.md#key-boundaries)
 - **Skeleton/dogfood sync direction** — two lanes by SSOT side — dogfood prose edits carry their shipped-skeleton counterpart in the edit's closure, frozen-asset edits carry the placed dogfood copy; skeletons must be self-contained (no dogfood-only wiring). → [`repo-boundary.md`](../.claude/rules/repo-boundary.md)
-- **Gateway-inline vs dispatched lanes** — closure-judged (not diff-size-judged): build phases dispatch to clean subagents; transcription applies inline; parallel within a phase only; writer run mode keyed on path overlap. → [`.claude/rules/harness.md` § Dispatch](../.claude/rules/harness.md#dispatch--who-holds-each-phase)
+- **Gateway-inline vs dispatched lanes** — residue-judged (how much of what the work puts in the gateway's context it will discard; not step count or diff size): residue-heavy work dispatches to clean subagents; transcription applies inline; parallel within a phase only; writer run mode keyed on path overlap. → [`.claude/rules/harness.md` § Dispatch](../.claude/rules/harness.md#dispatch--who-holds-each-phase)
 
 ## Coding Patterns
 

@@ -282,7 +282,7 @@ how the code is written, observed rather than mandated →
 [`docs/techstack.md` § Coding Patterns](../techstack.md#coding-patterns), reference read on
 demand, never a standard.
 
-§ Dispatch names no harness: closure-judged inline-vs-dispatch, per-phase build dispatch,
+§ Dispatch names no harness: residue-judged inline-vs-dispatch, build phases dispatched by that test,
 transcription is not a build, review findings gated through `review-intake`, subagent
 commits routed through the commit door, parallel within a phase not across, and writer run
 mode keyed on path overlap are all harness-agnostic.
