@@ -42,7 +42,10 @@ if [ ! -e "$file" ]; then
 fi
 [ -r "$file" ] || { echo "closed-forks: cannot read $rel" >&2; exit 2; }
 
-awk -v want="$heading" -v rel="$rel" -v checklist="$checklist" '
+# LC_ALL=C: byte mode, so an invalid UTF-8 byte in the doc never aborts the awk;
+# every match below is ASCII. The 160-byte row excerpt in a failure message may cut
+# a multibyte character — stderr diagnostics only.
+LC_ALL=C awk -v want="$heading" -v rel="$rel" -v checklist="$checklist" '
   function trim(s) { gsub(/^[ \t]+/, "", s); gsub(/[ \t]+$/, "", s); return s }
   function fail(msg) { print "closed-forks: FAIL: " msg " in " rel > "/dev/stderr"; bad = 1; exit 1 }
   # split a table row into cells[1..n] (outer pipes stripped); escaped \| stays text

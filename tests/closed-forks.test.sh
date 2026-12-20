@@ -11,6 +11,8 @@
 #     names docs/decisions.md and the cause.
 #   - GFM escaped pipe `\|` inside a cell is cell text, not a separator (the
 #     handling chosen for this repo's own two `\|` rows — parse, not rewrite).
+#   - an invalid UTF-8 byte in the doc, caller locale UTF-8 → the same rows, exit 0
+#     (the awk runs under LC_ALL=C; a stub awk that aborts outside it makes this bite).
 #
 # Usage: bash tests/closed-forks.test.sh
 set -uo pipefail
@@ -199,6 +201,25 @@ else
   ok "no interval expression"
 fi
 if grep -n 'declare -A' "$CF" >/dev/null; then bad "declare -A in asset"; else ok "no declare -A"; fi
+
+# stub_awk <dir>: an `awk` that aborts outside LC_ALL=C the way macOS one-true-awk aborts
+# on an invalid UTF-8 byte ("towc: multibyte conversion failure"), and runs the host awk
+# under LC_ALL=C. gawk and mawk never abort, so the stub makes the locale pin testable here.
+REAL_AWK="$(command -v awk)"
+stub_awk() {
+  mkdir -p "$1"
+  printf '#!/usr/bin/env bash\nif [ "${LC_ALL:-}" != C ]; then echo "awk: towc: multibyte conversion failure" >&2; exit 2; fi\nexec "%s" "$@"\n' "$REAL_AWK" > "$1/awk"
+  chmod +x "$1/awk"
+}
+
+echo "== invalid UTF-8 byte: the awk runs under LC_ALL=C =="
+mkdir -p "$TMP/u8/docs"
+{ sed -n '1p' "$REPO/docs/decisions.md"; printf 'bad \344\270 byte\n'; sed '1d' "$REPO/docs/decisions.md"; } > "$TMP/u8/docs/decisions.md"
+want="$(cd "$TMP/u8" && LC_ALL=C bash "$CF" 2>/dev/null)"
+stub_awk "$TMP/stub"
+out="$(cd "$TMP/u8" && PATH="$TMP/stub:$PATH" LC_ALL=en_US.UTF-8 bash "$CF" 2>"$TMP/err")"; rc=$?; err="$(cat "$TMP/err")"
+if [ "$rc" -eq 0 ] && [ -n "$want" ] && [ "$out" = "$want" ]; then ok "UTF-8 caller locale + invalid byte: same rows, exit 0"
+else bad "UTF-8 caller locale + invalid byte (rc=$rc)"; show "$err"; fi
 
 echo
 echo "RESULT: $pass passed, $fail failed"

@@ -50,7 +50,9 @@ if [ "$#" -eq 4 ]; then
     [ -f "$4" ] && [ -r "$4" ] || die "cannot read drop list '$4'"
 fi
 
-LC_OLD="$1" LC_NEW="$2" LC_HARNESS="$3" LC_DROP="${4:-}" awk '
+# LC_ALL=C: byte mode, so an invalid UTF-8 byte in a doc never aborts the awk;
+# every match below is ASCII.
+LC_OLD="$1" LC_NEW="$2" LC_HARNESS="$3" LC_DROP="${4:-}" LC_ALL=C awk '
 function norm(s) {
     gsub(/\r/, "", s)
     sub(/^[ \t]+/, "", s)

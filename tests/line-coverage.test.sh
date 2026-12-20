@@ -13,6 +13,8 @@
 #     order, then `line-coverage: U of N lines uncovered`, exit 1.
 #   - wrong arg count / missing or unreadable old|new|harness / missing named drop list ->
 #     one stderr line, exit 2, empty stdout.
+#   - an invalid UTF-8 byte in any input, caller locale UTF-8 -> the same result (the awk
+#     runs under LC_ALL=C; a stub awk that aborts outside it makes this bite).
 #
 # Usage: bash tests/line-coverage.test.sh
 set -uo pipefail
@@ -138,6 +140,24 @@ for which in old new harness; do
 done
 run "$O" "$N" "$H" "$TMP/nodrop"
 if [ "$rc" -eq 2 ] && [ -z "$out" ] && [ -n "$err" ]; then ok "named drop list missing: exit 2, empty stdout"; else bad "named drop list missing (rc=$rc)"; show "$out"; fi
+
+# stub_awk <dir>: an `awk` that aborts outside LC_ALL=C the way macOS one-true-awk aborts
+# on an invalid UTF-8 byte ("towc: multibyte conversion failure"), and runs the host awk
+# under LC_ALL=C. gawk and mawk never abort, so the stub makes the locale pin testable here.
+REAL_AWK="$(command -v awk)"
+stub_awk() {
+  mkdir -p "$1"
+  printf '#!/usr/bin/env bash\nif [ "${LC_ALL:-}" != C ]; then echo "awk: towc: multibyte conversion failure" >&2; exit 2; fi\nexec "%s" "$@"\n' "$REAL_AWK" > "$1/awk"
+  chmod +x "$1/awk"
+}
+
+echo "== invalid UTF-8 byte: the awk runs under LC_ALL=C =="
+w "$O" 'a\nbad \344\270 byte\n'
+w "$N" 'a\n'
+w "$H" 'bad \344\270 byte\n'
+stub_awk "$TMP/stub"
+out="$(PATH="$TMP/stub:$PATH" LC_ALL=en_US.UTF-8 bash "$LC" "$O" "$N" "$H" 2>"$TMP/err")"; rc=$?; err="$(cat "$TMP/err")"
+expect "UTF-8 caller locale + invalid byte: covered, exit 0" 0 'line-coverage: 2 lines — 2 in the new pair, 0 on the drop list'
 
 echo
 echo "RESULT: $pass passed, $fail failed"
