@@ -17,6 +17,7 @@ Otherwise read, inline:
 - each open card (`docs/work/{BUG,DEBT,GAP}-*.md`) at the cold-reader read set (`docs/work/README.md` § Thread contract) — the same read autorun's § Pick runs — the wall's evidence sits in block bodies (a `waiting on {party}` in a Design, a `not before YYYY-MM-DD` later than today in the latest Progress or Design — the card is not yet due, named with its date, never a recommendation —, an approval line, a surface Verdict's `###` sub-heading), never in a heading alone;
 - each card an unmerged local branch touches — a worktree's branch included. `git branch --no-merged HEAD --format='%(refname:short)'` lists the branches; none → skip this read, the checkout's cards are the whole set. Per branch, `git diff --name-status HEAD...{branch} -- docs/work/` names the cards it added (`A`), changed (`M`) or deleted (`D`): read each added or changed card via `git show {branch}:docs/work/{ID}.md` at the same read set and tag it `@{branch}`; a deleted card is resolved on that branch — say so. A card whose thread differs across the checkout and branches shows once per thread, side by side with its tags, never merged into one;
 - `docs/test-queue.md` § Pending entries, `docs/outward/OUT-*.md` origin + latest block, `docs/parked.md` entries — each only when the file exists;
+- with `docs/parked.md` present, `bash "${CLAUDE_PLUGIN_ROOT}/skills/needs-me/assets/parked-expiry.sh"` from the repo root — each `ID<TAB>date` line names an entry on or past its exit date: it needs you — kill it (delete the entry and record it in `## Sweep log`) or extend it (a new `**Expires:**` date, then ` — ` and a one-line reason) — named with that date; each stderr line names an entry with no valid date, which needs you to set one;
 - `docs/overview.md` Problem / User — the product anchor the ranking leans on.
 
 Root `SESSION-STATE/` holds carry files → print `{N} carries ({M} stale) → /super-bootstrap:session-continue` before the lens question, `({M} stale)` dropped when none. A carry is stale when its load-bearing pointer is gone — the card ID or doc path its **Read first** slot names no longer resolves (a deleted card = resolved), the **stale** row of `/super-bootstrap:session-continue` § 2's sort, alone. Read only that slot per carry and resolve a card ID against the `docs/work/` listing and branch cards this scan already holds and a doc path by an existence check; the rest of each carry stays unread. The pointer line prints whether or not the lens question runs.
@@ -40,10 +41,10 @@ Rank the candidates in the chosen lens on what § Scan read. Print at most five 
 {M} look done or premise-dead: {IDs} → offered for resolve at /super-bootstrap:session-close        (omit when none)
 ```
 
-Reply with an ID and the session is in pickup — framing line + route per the harness doctrine (`.claude/rules/harness.md`; `CLAUDE.md` in a repo not yet split), no re-scan.
+Reply with an ID and the session is in pickup — framing line + route per the harness doctrine (`.claude/rules/harness.md`; `CLAUDE.md` in a repo not yet split), no re-scan. An expired `PARK` ID in the reply is a pickup too, past this skill's read-only scan: the session asks kill or extend, writes that pick to `docs/parked.md`, and is done when the entry is gone or carries the new date.
 
 ## Rules
 
-- **Read-only.** Never edits, never commits; git only for § Scan's branch reads.
+- **Read-only.** Never edits, never commits; git and `parked-expiry.sh` run only for § Scan's reads.
 - **Needs-you only.** An item that runs without the user is the count line, never a row — `/super-bootstrap:autorun` owns it.
 - **No board, no footer, no sub-verbs.** Zero rows in the lens → say so and name the next-fullest lens in one line.
