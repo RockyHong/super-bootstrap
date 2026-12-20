@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# runway-drift v2 (plugin-owned SessionStart advisory)
+# runway-drift v3 (plugin-owned SessionStart advisory)
 # Compares four files placed in the consumer repo with the shipped assets by
-# content, and when any pair differs prints ONE line routing to the re-run that
-# re-syncs them:
+# content, and the doc-skeleton fingerprint in the runway receipt with the
+# installed assets' (below). Each condition that holds prints its own ONE line
+# routing to the re-run that re-syncs them, so up to two lines print. Whole-file:
 #   runway files differ from the shipped assets: <placed paths> — run /super-bootstrap:harness-bootstrap
 # On a legacy repo (placed harness.md absent) it prints a different ONE line,
 # naming the re-run as the migration (legacy keeps priority over the fresh-repo line):
@@ -14,10 +15,21 @@
 #   .claude/hooks/consult-check-sessionstart.sh    hooks/consult-check-sessionstart.sh
 #   .claude/hooks/consult-check-check.sh           hooks/consult-check-check.sh
 #
-# No version is read and no hash is stored: the placed file is a verbatim copy of
-# the asset (hooks-ensure-infra.md: scripts are copied, never templated), so
-# content equality is the whole signal. Plugin-owned, not placed — hooks/hooks.json
-# runs this from ${CLAUDE_PLUGIN_ROOT}, so it updates with the plugin.
+# No version is read. For these four the placed file is a verbatim copy of the
+# asset (hooks-ensure-infra.md: scripts are copied, never templated), so content
+# equality is the whole signal. Plugin-owned, not placed — hooks/hooks.json runs
+# this from ${CLAUDE_PLUGIN_ROOT}, so it updates with the plugin.
+#
+# Doc skeletons (same split state, after the four pairs) render per repo and may be
+# declined on purpose, so placed text is never compared with them. Instead the
+# receipt .claude/super-bootstrap-runway.json holds `skeleton_fingerprint`, written
+# at the last sync by assets/skeleton-fingerprint.sh; this hook runs the same script
+# on the installed assets and, when the values differ, prints ONE line:
+#   shipped doc skeletons changed since the last runway sync — run /super-bootstrap:harness-bootstrap
+# A receipt without the field (written before the field existed) prints ONE line:
+#   the runway receipt records no doc-skeleton fingerprint — run /super-bootstrap:harness-bootstrap
+# Receipt absent or unreadable, script absent or failing -> silent. With the
+# whole-file line, up to two lines print, each its own condition.
 #
 # Gate: placed .claude/rules/harness.md absent -> no pair is compared. Legacy =
 # CLAUDE.md exists and at least TWO of its lines each equal (CR stripped, whole
@@ -42,7 +54,8 @@
 # trailing newlines, so a pair differing only in trailing newlines compares equal
 # (accepted: harmless drift, and the re-run copies whole files anyway).
 #
-# Dialect: POSIX-style bash 3.2-safe, no jq, no awk, no per-file subprocess.
+# Dialect: POSIX-style bash 3.2-safe, no jq, no per-file subprocess; the skeleton
+# check costs one script run (a fixed handful of forks, none per asset).
 set +e
 
 [ -n "${CLAUDE_PLUGIN_ROOT:-}" ] || exit 0
@@ -103,6 +116,25 @@ do
   [ "$a" = "$b" ] || drift="${drift:+$drift, }$placed_rel"
 done
 
-[ -n "$drift" ] || exit 0
-printf '%s\n' "runway files differ from the shipped assets: $drift — run /super-bootstrap:harness-bootstrap"
+[ -z "$drift" ] || printf '%s\n' "runway files differ from the shipped assets: $drift — run /super-bootstrap:harness-bootstrap"
+
+# Doc-skeleton fingerprint: the receipt's skeleton_fingerprint (written at the last
+# sync) vs the value for the installed assets. Receipt or script absent, receipt
+# unreadable, or the script failing -> silent.
+RECEIPT="$ROOT/.claude/super-bootstrap-runway.json"
+FP="$ASSETS/skeleton-fingerprint.sh"
+[ -f "$RECEIPT" ] && [ -f "$FP" ] || exit 0
+rec="$(<"$RECEIPT")" 2>/dev/null || exit 0
+now="$(bash "$FP" "$ROOT" 2>/dev/null)" || exit 0
+case "$now" in *"fingerprint "*) now="${now##*fingerprint }" ;; *) exit 0 ;; esac
+[ -n "$now" ] || exit 0
+rec="${rec//[[:space:]]/}"
+case "$rec" in
+  *'"skeleton_fingerprint":"'*)
+    was="${rec#*\"skeleton_fingerprint\":\"}"
+    was="${was%%\"*}"
+    [ "$was" = "$now" ] || printf '%s\n' "shipped doc skeletons changed since the last runway sync — run /super-bootstrap:harness-bootstrap" ;;
+  *)
+    printf '%s\n' "the runway receipt records no doc-skeleton fingerprint — run /super-bootstrap:harness-bootstrap" ;;
+esac
 exit 0

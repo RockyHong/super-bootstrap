@@ -161,8 +161,8 @@ install confirm, unlike autorun's `infraPresent()`; the fork pick is the only pr
 Whenever a script resolves current — copied this run, or already sha-equal to the asset
 — record `placed[".claude/hooks/<name>.sh"] = sha256(asset hooks/<name>.sh)` in
 `.claude/super-bootstrap-runway.json` unless the entry already holds that hash: a guarded
-read-modify-write touching only that one `placed` key, leaving `version` / `covered` /
-`declined` as found; file absent → create it carrying `placed` alone. Write the receipt
+read-modify-write touching only that one `placed` key, leaving every other key as
+found; file absent → create it carrying `placed` alone. Write the receipt
 with LF line endings only — on Windows `jq`, Python text mode and PowerShell
 `Set-Content` emit CRLF, so a write through a shell tool pipes its output through
 `tr -d '\r'` before it lands — then confirm with the Bash tool that

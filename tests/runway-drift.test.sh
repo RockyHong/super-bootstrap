@@ -5,7 +5,9 @@
 # harness.md absent, CLAUDE.md holding >=2 of the asset's `## ` headings) it
 # prints the one-line migration advisory instead; on a fresh repo (no harness,
 # not legacy, project settings.json pinning the plugin true) it prints one line
-# routing to /super-bootstrap:setup. No version is read.
+# routing to /super-bootstrap:setup. In the split state it also compares the
+# receipt's skeleton_fingerprint with the installed doc-skeleton assets' (case 11).
+# No version is read.
 # Zero session dependency: inputs come from CLAUDE_PROJECT_DIR + CLAUDE_PLUGIN_ROOT,
 # so each case points them at fixture dirs written under a temp root.
 #
@@ -218,6 +220,74 @@ echo "== 10: project dir path containing a space -> one line =="
 mk_case "c 10 sp"; printf 'edited\n' >> "$P/.claude/hooks/commit-channel.sh"; run_hook
 check "exactly one line" [ "$(lines)" = "1" ]
 check "names the differing hook" only_names .claude/hooks/commit-channel.sh
+
+echo "== 11: doc-skeleton fingerprint (receipt skeleton_fingerprint vs installed assets) =="
+# The fixture plugin carries the real fingerprint script (FP_UNDER_TEST overrides it)
+# and two gated skeleton assets: techstack-skeleton.md (gate docs/techstack.md) and
+# scale/parked-skeleton.md (gate docs/parked.md).
+FP_SRC="${FP_UNDER_TEST:-$REPO/plugins/super-bootstrap/skills/harness-bootstrap/assets/skeleton-fingerprint.sh}"
+SKEL_MSG="shipped doc skeletons changed since the last runway sync — run /super-bootstrap:harness-bootstrap"
+NOFP_MSG="the runway receipt records no doc-skeleton fingerprint — run /super-bootstrap:harness-bootstrap"
+RECEIPT_REL=".claude/super-bootstrap-runway.json"
+# mk_skel <name>: all four pairs equal, docs/techstack.md placed, script + two skeletons shipped.
+mk_skel() {
+  mk_case "$1"
+  mkdir -p "$P/docs" "$G/skills/harness-bootstrap/assets/scale"
+  cp "$FP_SRC" "$(asset skeleton-fingerprint.sh)" 2>/dev/null
+  printf '# Techstack\n\n## Runtime\n' > "$(asset techstack-skeleton.md)"
+  printf '# Parked\n\n## Entries\n' > "$(asset scale/parked-skeleton.md)"
+  printf '# Techstack\n' > "$P/docs/techstack.md"
+}
+fp_now() { local o; o=$(bash "$(asset skeleton-fingerprint.sh)" "$P" 2>/dev/null); case "$o" in *"fingerprint "*) printf '%s' "${o##*fingerprint }" ;; esac; }
+receipt_fp() { # receipt_fp <value> : a receipt holding the given fingerprint, as the sync writes it
+  printf '{\n  "version": "1.0.0",\n  "covered": [],\n  "skeleton_fingerprint": "%s",\n  "placed": {}\n}\n' "$1" > "$P/$RECEIPT_REL"
+}
+receipt_nofp() { printf '{ "version": "1.0.0", "covered": [], "placed": {} }\n' > "$P/$RECEIPT_REL"; }
+is_skel_msg() { [ "$out" = "$SKEL_MSG" ]; }
+is_nofp_msg() { [ "$out" = "$NOFP_MSG" ]; }
+has_line() { printf '%s\n' "$out" | grep -qxF -- "$1"; }
+
+mk_skel c11a; receipt_fp "$(fp_now)"
+check "fixture: fingerprint script prints a fingerprint" [ -n "$(fp_now)" ]
+run_hook
+check "matching fingerprint: no output, exit 0" silent
+
+mk_skel c11b; receipt_fp "$(fp_now)"; printf '## Framework\n' >> "$(asset techstack-skeleton.md)"; run_hook
+check "changed skeleton: exit 0" [ "$rc" -eq 0 ]
+check "changed skeleton: exactly one line" [ "$(lines)" = "1" ]
+check "changed skeleton: line equals the skeleton literal" is_skel_msg
+check "changed skeleton: no JSON decision" no_decision
+
+mk_skel c11c; receipt_nofp; run_hook
+check "receipt without the field: exactly one line" [ "$(lines)" = "1" ]
+check "receipt without the field: line equals the no-fingerprint literal" is_nofp_msg
+
+mk_skel c11d; receipt_fp "$(fp_now)"; printf 'changed\n' >> "$(asset scale/parked-skeleton.md)"; run_hook
+check "gate absent (no docs/parked.md): scale skeleton change stays silent" silent
+mk_skel c11d2; printf '# Parked\n' > "$P/docs/parked.md"; receipt_fp "$(fp_now)"
+printf 'changed\n' >> "$(asset scale/parked-skeleton.md)"; run_hook
+check "gate present (docs/parked.md): scale skeleton change fires" is_skel_msg
+
+mk_skel c11e; receipt_fp "$(fp_now)"
+sed 's/$/\r/' "$(asset techstack-skeleton.md)" > "$T/crlf.tmp" && mv "$T/crlf.tmp" "$(asset techstack-skeleton.md)"; run_hook
+check "CRLF asset vs LF baseline: equal, silent" silent
+
+mk_skel c11f; receipt_nofp; rm "$(asset skeleton-fingerprint.sh)"; run_hook
+check "hasher missing: silent" silent
+mk_skel c11f2; rm -f "$P/$RECEIPT_REL"; mkdir -p "$P/$RECEIPT_REL"; run_hook
+check "receipt unreadable (a directory): silent" silent
+mk_skel c11f3; run_hook
+check "no receipt at all: silent" silent
+
+mk_skel c11g; receipt_fp "$(fp_now)"; printf 'changed\n' >> "$(asset techstack-skeleton.md)"
+printf 'edited\n' >> "$P/.claude/rules/harness.md"; run_hook
+check "whole-file and skeleton drift: two lines" [ "$(lines)" = "2" ]
+check "whole-file line names harness.md" names ".claude/rules/harness.md"
+check "skeleton line present on its own" has_line "$SKEL_MSG"
+
+mk_legacy c11h; mkdir -p "$P/docs" "$G/skills/harness-bootstrap/assets"; cp "$FP_SRC" "$(asset skeleton-fingerprint.sh)" 2>/dev/null
+printf '%s\n%s\n' "$H1" "$H2" > "$P/CLAUDE.md"; receipt_nofp; run_hook
+check "legacy state keeps priority over the skeleton check" is_legacy_msg
 
 echo "== hooks.json wires the new script =="
 check "hooks.json present" [ -f "$MANIFEST" ]

@@ -391,7 +391,9 @@ and syncs each artifact by its ownership class:
   receipt's `placed` record and the asset differs) → silent copy; hand-edited → one
   overwrite-or-keep prompt. Between re-runs a plugin-owned SessionStart hook
   ([`runway-drift.sh`](../../plugins/super-bootstrap/hooks/runway-drift.sh)) advises when the
-  placed file, or a placed hook script, differs in content from the shipped asset; in a
+  placed file, or a placed hook script, differs in content from the shipped asset, or when
+  the shipped doc skeletons' fingerprint differs from the one the last sync recorded in the
+  runway receipt; in a
   legacy repo its one line names the re-run as the migration; in a repo with no placed
   doctrine whose `.claude/settings.json` pins the plugin enabled, its one line routes to
   `/super-bootstrap:setup`.
