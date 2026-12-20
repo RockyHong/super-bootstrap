@@ -1,5 +1,5 @@
 {
-  "version": "7.9.0",
+  "version": "7.9.1",
   "covered": [
     ".claude/rules/harness.md",
     "docs/techstack.md § preamble",
@@ -54,7 +54,7 @@
       "anchor": "5b6a71c01cd9b76821c29b7e4f356945a910ca92c71237c43d3e4439c54092b8"
     }
   ],
-  "skeleton_fingerprint": "2138983676-45210",
+  "skeleton_fingerprint": "342123980-45260",
   "placed": {
     ".claude/templates/worktree-settings.local.json": "83ab6bbfe183baf6296ddb8292e8fd5d26c1c92bc3dae84309721306d4ece851",
     ".claude/hooks/commit-channel.sh": "4734d05a4c3b6bc339399c0aafff42626611bb4a535a07e33c6495cb3be42c76",
