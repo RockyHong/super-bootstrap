@@ -1,44 +1,47 @@
 {
-  "version": "5.10.4",
+  "version": "7.9.0",
   "covered": [
     ".claude/rules/harness.md",
+    "docs/techstack.md § preamble",
     "docs/techstack.md § Runtime",
     "docs/techstack.md § Framework",
     "docs/techstack.md § Key Dependencies",
     "docs/techstack.md § Build & Distribution",
     "docs/techstack.md § Staged-Tree Verify",
+    "docs/techstack.md § Stack-Doc Check",
     "docs/techstack.md § Edit Discipline",
-    "docs/overview.md harness-meta",
+    "docs/overview.md § preamble",
     "docs/overview.md § Problem",
     "docs/overview.md § User",
     "docs/overview.md § Current State",
     "docs/decisions.md § scope header",
     "docs/terminology.md § scope header",
     "CODING_STANDARDS.md",
-    "AGENTS.md",
     "docs/work/README.md",
     "docs/work/TEMPLATE.md",
+    "docs/work/README.md fact-fields block",
     ".claude/rules/index.md",
     ".claude/rules/ssot-doc-link.md",
     ".claude/rules/dimension-discipline.md",
-    ".claude/settings.json plugin pins",
+    "CLAUDE.md § Rules: ssot-doc-link.md",
+    "CLAUDE.md § Rules: dimension-discipline.md",
+    ".claude/settings.json core plugin pin",
+    ".claude/settings.json § enabledPlugins:pyright-lsp@claude-plugins-official",
     ".claude/hooks/commit-channel.sh",
     ".claude/hooks/consult-check-sessionstart.sh",
     ".claude/hooks/consult-check-check.sh",
     ".claude/settings.json hook snippets",
     ".gitignore consult-catalog line",
-    "docs/parked.md",
-    "docs/test-queue.md",
+    "docs/parked.md § header",
+    "docs/test-queue.md § header",
     "docs/outward/README.md",
-    "docs/outward/TEMPLATE.md",
-    "docs/work/README.md fact-fields block",
-    ".claude/super-bootstrap-runway.json"
+    "docs/outward/TEMPLATE.md"
   ],
   "declined": [
     {
       "section": "docs/techstack.md § Staged-Tree Verify",
       "reason": "dogfood-ahead: note links the in-repo merge SKILL.md anchor",
-      "anchor": "70d87b423848bb4a5dc01643d2902c6c5c2086354a17ad6f76a44027917f343c"
+      "anchor": "66a0c3e3ad0c6728036c64dcbd3b035d6bfa1f47241fb4dbdae4024a9c689d42"
     },
     {
       "section": "docs/techstack.md § Edit Discipline",
@@ -48,14 +51,15 @@
     {
       "section": "docs/work/README.md",
       "reason": "dogfood-ahead: in-repo SSOT links (harness-architecture, specs)",
-      "anchor": "bc0947708b49b6fbd95f1bf7140e4736b09fb91904318dd0eb26bbbdf2ce95f8"
+      "anchor": "5b6a71c01cd9b76821c29b7e4f356945a910ca92c71237c43d3e4439c54092b8"
     }
   ],
+  "skeleton_fingerprint": "2138983676-45210",
   "placed": {
     ".claude/templates/worktree-settings.local.json": "83ab6bbfe183baf6296ddb8292e8fd5d26c1c92bc3dae84309721306d4ece851",
     ".claude/hooks/commit-channel.sh": "4734d05a4c3b6bc339399c0aafff42626611bb4a535a07e33c6495cb3be42c76",
     ".claude/hooks/consult-check-sessionstart.sh": "f37df2036984468c5d36b8087d40a7c3d79f2a0b07c1b9d844b508eebe1a6a66",
     ".claude/hooks/consult-check-check.sh": "80ae1598bc9abe9ba52a6906cc38abc7c9a023a1dfae41dd10c4853becaa1a5a",
-    ".claude/rules/harness.md": "cadfd63ad3279a84906f86298d073bdcfead4f47278011cc32b73ebde4d8e290"
+    ".claude/rules/harness.md": "cb41b1017842506df27fb144dc593fa4dce0c416e1f3645a59f0658bf24ded0a"
   }
 }

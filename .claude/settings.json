@@ -79,7 +79,8 @@
   },
   "enabledPlugins": {
     "super-bootstrap@super-bootstrap": true,
-    "axioms@axioms-protocol": true
+    "axioms@axioms-protocol": true,
+    "pyright-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "super-bootstrap": {

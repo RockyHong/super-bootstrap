@@ -116,3 +116,13 @@ both lanes and catches up what a commit missed.
   doctrine line is fixed in the asset and re-placed; a line this repo alone
   needs goes to root `CLAUDE.md`'s additions section. Look it up live — grep
   the shipped assets for the matching destination; no single static map.
+
+**A `harness-bootstrap` re-run here settles its drift rows by these two lanes** —
+this takes over that skill's § 2b Block 2 ask for them. Its compare reads the
+installed plugin's assets. Per row: a diff that is only dogfood-ahead content
+(for example a link into plugin source or the served guidelines) →
+`n — dogfood-ahead: {what}`. A row holding a line where the shipped skeleton is
+behind the dogfood doc → fix that asset in plugin source as its own harness edit
+(its audit, its own commit, shipped with the next release), and the row's
+remaining diff resolves as dogfood-ahead. Ask the user only for a row that is
+neither.
